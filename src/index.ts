@@ -5,6 +5,7 @@ import { handleChat } from './chat';
 import { reindex, unanswered } from './admin';
 import { widgetConfig, handoff, booking } from './leads';
 import { events, ack, summary } from './automation';
+import { retention } from './retention';
 
 // Other sites may call the public API only if a business has listed them in allowed_origins.
 async function allowedOrigin(req: Request, env: Env): Promise<string | null> {
@@ -23,6 +24,11 @@ function withCors(res: Response, origin: string | null): Response {
 }
 
 export default {
+  // Runs daily (see triggers in wrangler.jsonc).
+  async scheduled(_c: ScheduledController, env: Env): Promise<void> {
+    console.log('retention', JSON.stringify(await retention(env)));
+  },
+
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     const p = url.pathname;
