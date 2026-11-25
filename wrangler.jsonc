@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "thistle-and-co",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "thistle-and-co-db", "database_id": "8bd46214-b20b-460d-a892-1335c0bcb436", "migrations_dir": "migrations" }
+  ],
+  "vectorize": [{ "binding": "FAQ_INDEX", "index_name": "thistle-faq" }],
+  "ai": { "binding": "AI" }
+}
