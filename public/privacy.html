@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Privacy · Thistle &amp; Co.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#EEF1EA;--ink:#17211A;--body:#4E5A50;--muted:#5E6A60;--line:#DFE5DA;--moss:#2F4A35;--moss-2:#3F6147;--leaf:#B7E07A;--leaf-ink:#24391F;--mist:#DCE8D6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.nav{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 18px;border-radius:999px;background:#fff;box-shadow:0 8px 30px -18px rgba(23,33,26,.35)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:17px;text-decoration:none}
+.mark{width:34px;height:34px;border-radius:50%;background:var(--moss);color:var(--leaf);display:grid;place-items:center}
+.back{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:var(--mist);text-decoration:none;font-size:14.5px;font-weight:500;color:var(--moss)}
+.doc{max-width:720px;margin:56px auto 0;background:#fff;border-radius:32px;padding:48px 56px}
+.chip{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;background:var(--leaf);color:var(--leaf-ink);font-size:12.5px;font-weight:500}
+h1{margin-top:16px;font-size:clamp(30px,2vw + 20px,40px);font-weight:400;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+.lede{margin-top:14px;color:var(--body)}
+.updated{margin-top:8px;font-size:14px;color:var(--muted)}
+h2{margin-top:36px;padding-top:28px;border-top:1px solid var(--line);font-size:19px;font-weight:500;letter-spacing:-.01em}
+p,li{color:var(--body)}
+h2+p,h2+ul{margin-top:10px}
+p+p,p+ul,ul+p{margin-top:10px}
+ul{padding-left:20px;display:grid;gap:6px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--ink)}
+td{color:var(--body)}
+.tbl{overflow-x:auto}
+.note{margin-top:36px;padding:18px 20px;border-radius:16px;background:var(--bg);font-size:15px}
+a:focus-visible{outline:2px solid var(--moss-2);outline-offset:2px}
+@media (max-width:640px){.doc{margin-top:32px;padding:28px 22px;border-radius:24px}.nav{height:58px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="nav">
+  <a class="logo" href="/"><span class="mark"><svg width="18" height="18" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 30V17"/><path d="M16 25c-3-.4-5.6-2.3-6.6-5.4 3 .1 5.4 1.8 6.6 4.2M16 22.5c2.6-.6 4.9-2.6 5.6-5.4-2.8.3-4.9 2-5.6 4.3"/><path d="M11.6 17h8.8c0-3.4-2-5.6-4.4-5.6s-4.4 2.2-4.4 5.6z"/><path d="M12.2 13.2 10 9.6M14.4 11.8 13.6 7.4M16 11.4V6.6M17.6 11.8l.8-4.4M19.8 13.2 22 9.6"/></svg></span>Thistle &amp; Co.</a>
+  <a class="back" href="/">&larr; Back to the site</a>
+ </header>
+
+ <main class="doc">
+  <span class="chip">Privacy</span>
+  <h1>How we use your information</h1>
+  <p class="lede">We only collect what we need to answer your questions and look after your booking requests. Here is exactly what that is.</p>
+  <p class="updated">Last updated 25 November 2026</p>
+
+  <h2>What we collect</h2>
+  <ul>
+   <li><b>Chat messages.</b> What you type into our assistant and its replies.</li>
+   <li><b>Contact details you give us.</b> Your name and email when you ask to talk to a person or send a booking request.</li>
+   <li><b>Your dog's details.</b> Name and size, when you send a booking request.</li>
+   <li><b>A short-lived spam check.</b> A scrambled version of your network address, used only to stop the assistant being flooded. We can't turn it back into your address.</li>
+  </ul>
+  <p>We don't use advertising trackers, and we don't sell or share your information for marketing.</p>
+
+  <h2>How the assistant works</h2>
+  <p>The assistant is an automated system, not a person. It answers from our own price list and policies, and when it doesn't know something it says so and offers to pass your question to the team.</p>
+  <p>It runs on Cloudflare, which hosts this website. Your messages are only used to answer you and to help us add missing answers. Please don't share health details, payment details or anything else sensitive in the chat.</p>
+
+  <h2>How long we keep it</h2>
+  <div class="tbl"><table>
+   <tr><th>What</th><th>How long</th></tr>
+   <tr><td>Chat messages</td><td>Deleted automatically after 30 days</td></tr>
+   <tr><td>Contact and booking requests</td><td>Up to 12 months, then deleted</td></tr>
+   <tr><td>Spam check</td><td>Cleared every day</td></tr>
+  </table></div>
+
+  <h2>Who can see it</h2>
+  <p>Only the Thistle &amp; Co. team. When you send a request, it reaches us by email. Cloudflare stores this website's data on our behalf, and our email provider delivers the messages.</p>
+
+  <h2>Your choices</h2>
+  <p>You can ask us to show you what we hold about you, correct it or delete it at any time. Email us at the address below and we'll reply within a few days.</p>
+
+  <p class="note">Thistle &amp; Co. is a self-initiated project by Peace Ejiga, built to show a website chat assistant working end to end. Questions about your data: peaceomachunyiejiga@gmail.com</p>
+ </main>
+</div>
+</body>
+</html>
