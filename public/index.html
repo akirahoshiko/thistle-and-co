@@ -620,7 +620,7 @@ a:focus-visible,[role=button]:focus-visible,button:focus-visible,input:focus-vis
 .fld input{display:block;width:100%;border:0;outline:0;font:inherit;font-size:16px;background:transparent;color:var(--ink)}
 .preview-note{font-size:11px;color:var(--muted);text-align:center;padding:0 16px 10px}
 .sr{position:absolute;left:-9999px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.typing i{animation:none}}</style></head><body><div class="wrap"><div class="navbar"><header class="nav"><a class="logo"><span class="mark"><svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 30V17"/><path d="M16 25c-3-.4-5.6-2.3-6.6-5.4 3 .1 5.4 1.8 6.6 4.2M16 22.5c2.6-.6 4.9-2.6 5.6-5.4-2.8.3-4.9 2-5.6 4.3"/><path d="M11.6 17h8.8c0-3.4-2-5.6-4.4-5.6s-4.4 2.2-4.4 5.6z"/><path d="M12.2 13.2 10 9.6M14.4 11.8 13.6 7.4M16 11.4V6.6M17.6 11.8l.8-4.4M19.8 13.2 22 9.6"/></svg></span>Thistle &amp; Co.</a>
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.typing i{animation:none}}.inl{display:flex;flex-direction:column;gap:8px;margin-left:32px;padding:12px;border:1px solid #E7ECE4;border-radius:14px;background:#fff}.inl .fld{padding:7px 12px}.inl .fld input{font-size:14px}.inl .cta-full{height:42px}.inl .note{font-size:11.5px;padding:0}.ph-form{margin-left:26px;display:flex;align-items:center;justify-content:space-between;height:32px;padding:0 4px 0 10px;border:1px solid #DCE3D8;border-radius:10px;font-size:11.5px;color:#7A8478;cursor:pointer}.ph-form b{height:24px;display:grid;place-items:center;padding:0 10px;border-radius:7px;background:var(--moss);color:#fff;font-weight:500;font-size:11px}</style></head><body><div class="wrap"><div class="navbar"><header class="nav"><a class="logo"><span class="mark"><svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 30V17"/><path d="M16 25c-3-.4-5.6-2.3-6.6-5.4 3 .1 5.4 1.8 6.6 4.2M16 22.5c2.6-.6 4.9-2.6 5.6-5.4-2.8.3-4.9 2-5.6 4.3"/><path d="M11.6 17h8.8c0-3.4-2-5.6-4.4-5.6s-4.4 2.2-4.4 5.6z"/><path d="M12.2 13.2 10 9.6M14.4 11.8 13.6 7.4M16 11.4V6.6M17.6 11.8l.8-4.4M19.8 13.2 22 9.6"/></svg></span>Thistle &amp; Co.</a>
 <nav class="menu"><a class="on" href="#top">Home</a><a href="#services">Services</a><a href="#prices">Prices</a><a href="#day">A day here</a><a href="#find">Find us</a></nav>
 <div class="navr"><a class="btn sm primary navbook" data-book="trial" role="button" tabindex="0">Book a visit<span class="go"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a><span class="burger" id="burger" role="button" tabindex="0" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12M4 13h12"/></svg></span></div></header></div><section class="hero" id="top"><div class="grid">
  <div class="hero-copy">
@@ -685,7 +685,7 @@ a:focus-visible,[role=button]:focus-visible,button:focus-visible,input:focus-vis
  </div>
 </div></section><section class="sec"><div class="assist"><div class="grid">
  <div class="copy"><span class="chip">Questions at any hour</span><h2 class="h-xl">Ask us anything, <span class="accent">even at 11pm.</span></h2>
-  <p class="p">Our assistant answers from our own price list and policies. If it doesn't know, it says so and passes your question to the team, who reply by email.</p>
+  <p class="p">Our assistant answers from our own price list and policies. If it doesn't know, it passes your question straight to the team, who reply by email.</p>
   <div class="feat">
    <div><span class="fi" style="background:#fff"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2.5 4.5 11H10l-1 6.5L15.5 9H10z"/></svg></span><div>Instant answers<small>Prices, times, trial days</small></div></div>
    <div><span class="fi" style="background:#fff"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3.5h9.5a2 2 0 0 1 2 2V17H6a2 2 0 0 1-2-2z"/><path d="M4 15a2 2 0 0 1 2-2h9.5"/></svg></span><div>Only our own info<small>It never guesses prices</small></div></div>
@@ -704,8 +704,8 @@ a:focus-visible,[role=button]:focus-visible,button:focus-visible,input:focus-vis
      <div class="me">How much is a full day for a large dog?</div>
      <div class="bot"><span class="av"></span><div class="bub">£34 for a full day (over 25kg), with two group walks and an afternoon rest.<div class="src"><span>Prices</span></div></div></div>
      <div class="me">Can a dog with a skin condition come?</div>
-     <div class="bot"><span class="av"></span><div class="bub">That one's for the team, so I won't guess. Shall I pass it on?</div></div>
-     <div class="acts"><span class="on" data-open-chat role="button" tabindex="0">Pass it to the team</span><span data-open-chat role="button" tabindex="0">No thanks</span></div>
+     <div class="bot"><span class="av"></span><div class="bub">I'll pass this to the team so they can answer it properly. Where should they reply?</div></div>
+     <div class="ph-form" data-open-chat role="button" tabindex="0"><span>jo@example.com</span><b>Send</b></div>
     </div>
     <div class="ph-input"><span>Ask a question...</span><span class="ph-send"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M5 9l5-5 5 5"/></svg></span></div>
     <div class="ph-home"></div>
@@ -750,6 +750,7 @@ a:focus-visible,[role=button]:focus-visible,button:focus-visible,input:focus-vis
       else {
         h += '<div class="bot"><span class="av"></span><div class="bub">' + esc(m.t) + (m.s && m.done ? '<div class="src">' + m.s.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '') + '</div></div>';
         if (m.acts && m.done) h += '<div class="acts">' + m.acts + '</div>';
+        if (m.form && m.done) h += '<div class="inl"><label class="fld" for="inl-nm"><small>Your name</small><input id="inl-nm" placeholder="Jo" autocomplete="name"></label><label class="fld" for="inl-em"><small>Email' + (m.err ? ' <em>Enter a valid email</em>' : '') + '</small><input id="inl-em" type="email" placeholder="you@example.com" autocomplete="email"></label><a class="cta-full" data-inline-send role="button" tabindex="0">Send to the team<span class="go">' + I.go + '</span></a><p class="note">Only used to reply to you. <span class="w-prev">Preview: nothing is sent.</span></p></div>';
       }
     });
     chat.innerHTML = head() + '<div class="thread" id="th"><span class="when">Today</span>' + h + '</div>' + input();
@@ -761,7 +762,7 @@ a:focus-visible,[role=button]:focus-visible,button:focus-visible,input:focus-vis
     setTimeout(function () {
       thread.pop();
       var m = ans ? { t: '', full: ans.a, s: ans.s, acts: '<span data-handoff role="button" tabindex="0">Talk to a person</span><span data-book="trial" role="button" tabindex="0">Book a trial day</span>' }
-        : { t: '', full: "That one isn't in our information, so I won't guess. Shall I pass your question to the team? They usually reply by email the same day.", acts: '<span class="on" data-handoff role="button" tabindex="0">Pass it to the team</span><span data-book="trial" role="button" tabindex="0">Book a trial day</span>' };
+        : { t: '', full: "I'll pass this to the team so they can answer it properly. Where should they reply?", form: 1, q: q };
       thread.push(m);
       if (reduce) { m.t = m.full; m.done = 1; renderThread(); return; }
       var w = m.full.split(' '), i = 0;
@@ -785,7 +786,16 @@ a:focus-visible,[role=button]:focus-visible,button:focus-visible,input:focus-vis
   function openChat() { chat.classList.add('open'); shade.classList.add('open'); if (!chat.innerHTML) welcome(); var q = document.getElementById('q'); if (q && window.innerWidth > 640) q.focus(); }
   function closeChat() { chat.classList.remove('open'); shade.classList.remove('open'); if (!thread.length) chat.innerHTML = ''; }
   function act(e) {
-    var t = e.target.closest('[data-k],[data-handoff],[data-close],[data-way],[data-send],[data-book],[data-open-chat],.launch,.dock .fab,#burger,.seg span');
+    var t = e.target.closest('[data-k],[data-handoff],[data-close],[data-way],[data-send],[data-inline-send],[data-book],[data-open-chat],.launch,.dock .fab,#burger,.seg span');
+    if (t && t.hasAttribute('data-inline-send')) {
+      var nmEl = document.getElementById('inl-nm'), emEl = document.getElementById('inl-em');
+      var nm = nmEl.value.trim(), em = emEl.value.trim();
+      var last = thread[thread.length - 1];
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { last.err = 1; renderThread(); var e2 = document.getElementById('inl-em'); var n2 = document.getElementById('inl-nm'); n2.value = nm; e2.value = em; e2.focus(); return; }
+      last.form = 0; last.err = 0;
+      thread.push({ t: 'Sent. ' + (nm ? 'Thanks, ' + nm.split(' ')[0] + '. ' : '') + 'Emma will reply to ' + em + ' by email, usually the same day. Anything else I can help with?', done: 1 });
+      renderThread(); return;
+    }
     if (!t) return;
     if (t.matches('.launch,.dock .fab,[data-open-chat]')) { e.preventDefault(); openChat(); return; }
     if (t.id === 'burger') {
@@ -889,7 +899,7 @@ a:focus-visible,[role=button]:focus-visible,button:focus-visible,input:focus-vis
   }
   var INFO = {
     privacy: ['Privacy', 'We only collect what we need to book your dog in and reply to you: your name, email and your dog\'s details. Chats with our assistant are deleted after 30 days. Our assistant runs on Cloudflare and only uses your messages to answer you, so please don\'t share health or payment details in the chat. <a href="/privacy" style="text-decoration:underline">Read the full privacy notice</a>.'],
-    policies: ['Policies', 'Every new dog starts with a free trial day. Dogs need up-to-date vaccinations, including kennel cough, and flea treatment. Cancel by 6pm the day before at no charge. Late pickups after 6.30pm are charged at £6 unless booked the day before.']
+    policies: ['Policies', 'Every new dog starts with a free trial day. Dogs need up-to-date vaccinations, including kennel cough, and flea treatment. Cancel by 6pm the day before at no charge. Late pickup until 7pm is £6 if booked by the day before, or £15 if not booked.']
   };
   function info(k) {
     open('trial');
