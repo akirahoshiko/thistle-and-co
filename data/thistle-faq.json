@@ -1,43 +1,262 @@
 [
-  {"topic":"Prices","question":"How much does daycare cost?","answer":"A full day is £28 for small and medium dogs (up to 25kg) and £34 for large dogs (over 25kg). A half day is £18 for any size. Prices include VAT."},
-  {"topic":"Prices","question":"How much is a half day?","answer":"A half day is £18 for any size of dog. Mornings run 7.30am to 12.30pm and afternoons 1.30pm to 6.30pm."},
-  {"topic":"Prices","question":"Do you sell packs or discounts?","answer":"A pack of ten full days is £260 for small and medium dogs (£26 a day) and £320 for large dogs (£32 a day). Either way you save £20 on ten single days. Packs last three months from the first day used and can be used on any weekday."},
-  {"topic":"Prices","question":"Can a pack be refunded or extended?","answer":"Packs can't be refunded. If your dog is ill or injured, we can extend the pack once by one month. Just ask before it runs out."},
-  {"topic":"Prices","question":"How much does grooming cost?","answer":"A bath and brush is £38 for small and medium dogs and £48 for large dogs. A full groom is £45 for small and medium dogs and £60 for large dogs. A nail trim is £10."},
-  {"topic":"Prices","question":"Is there a discount on grooming for daycare dogs?","answer":"Yes. Dogs in daycare get £5 off any groom on the same day, and we fit the groom in around their day."},
-  {"topic":"Prices","question":"How do I pay?","answer":"You pay by card at drop-off or collection. Packs are paid in full on the first day."},
-  {"topic":"Opening times","question":"What are your opening hours?","answer":"Daycare is open Monday to Friday, 7.30am to 6.30pm. On Saturdays we do grooming only, 9am to 3pm. We're closed on Sundays and bank holidays."},
-  {"topic":"Opening times","question":"When can I drop off and pick up?","answer":"Drop-off is between 7.30am and 9.30am, before the morning walk leaves. Pickup is any time from 4pm to 6.30pm. For a half day, mornings finish at 12.30pm and afternoons start at 1.30pm."},
-  {"topic":"Opening times","question":"Can I pick up late?","answer":"Late pickup until 7pm is £6 if you book it by the day before. An unbooked late pickup is £15. We can't keep dogs after 7pm."},
-  {"topic":"Opening times","question":"Are you open over Christmas and bank holidays?","answer":"We're closed on bank holidays and from 24 December to 1 January. We send a reminder to regular customers a month before."},
-  {"topic":"Trial days","question":"How does the free trial day work?","answer":"Every new dog starts with a free half-day trial, 9am to 1.30pm. Your dog meets the team and the group, joins the morning walk and has a quiet rest. We'll tell you honestly how they got on when you collect them."},
-  {"topic":"Trial days","question":"Do I need a trial day before booking?","answer":"Yes. Every new dog has a free trial day before their first booking, so we can check they're happy and safe in a group."},
-  {"topic":"Trial days","question":"When are trial days?","answer":"Trial days run on Tuesdays, Wednesdays and Fridays, starting at 9am. You can see the next free dates when you book online."},
-  {"topic":"Trial days","question":"What should I bring to the trial day?","answer":"Bring your dog on a lead with a collar and ID tag, their vaccination record, and lunch if they eat at midday. We provide water, bowls and beds."},
-  {"topic":"Booking","question":"How do I book?","answer":"Book a free trial day on our website. After the trial, you can book daycare or a groom online, and we confirm every request by email within a few hours."},
-  {"topic":"Booking","question":"Do I have to book a set number of days?","answer":"No. You can book single days whenever you need them, or buy a pack of ten if you come often. Regular weekly days can be held for you."},
-  {"topic":"Booking","question":"What is your cancellation policy?","answer":"Cancel daycare by 6pm the day before at no charge. Later cancellations are charged in full. For grooming, please give 24 hours' notice."},
-  {"topic":"Booking","question":"Are school holidays busy?","answer":"Yes, school holidays fill up first. Pack holders get first pick of school holiday places, so book early if you can."},
-  {"topic":"Puppies","question":"Do you take puppies?","answer":"Yes, from 16 weeks old, once they've had their second round of vaccinations. Puppies spend part of the day in a smaller, quieter group and have extra rest."},
-  {"topic":"Requirements","question":"What vaccinations does my dog need?","answer":"Dogs need up-to-date core vaccinations (distemper, parvovirus, hepatitis and leptospirosis) and a kennel cough vaccine. We check the record on the trial day."},
-  {"topic":"Requirements","question":"Does my dog need flea and worm treatment?","answer":"Yes. Please keep flea and worm treatment up to date. If we spot fleas, we'll call you to collect your dog."},
-  {"topic":"Requirements","question":"Does my dog need to be neutered?","answer":"Dogs over nine months old need to be neutered for daycare. Grooming is fine whether or not your dog is neutered."},
-  {"topic":"Requirements","question":"Do you take dogs that are nervous or reactive?","answer":"Many nervous dogs do well in a small, calm group. The trial day tells us whether daycare suits them. If it doesn't, we'll say so and suggest grooming visits or one-to-one walks instead."},
-  {"topic":"Daycare","question":"How big are the groups?","answer":"Each group has 12 dogs at most, matched by size and energy. There's always at least one carer for every six dogs."},
-  {"topic":"Daycare","question":"What does a day at daycare look like?","answer":"Drop-off is 7.30am to 9.30am. The morning walk leaves at 10am, then lunch and a quiet hour from 1pm. After that there's garden play and a shorter walk at 3pm, and pickup from 4pm."},
-  {"topic":"Daycare","question":"Where do the dogs walk?","answer":"Group walks go to Durdham Downs, ten minutes away. Dogs walk in small groups on long leads or off lead, depending on their recall, which we check on the trial day."},
-  {"topic":"Daycare","question":"Do you walk in the rain?","answer":"Yes, walks go ahead in the rain. We towel-dry every dog when they come back. In very hot weather we walk early and keep the afternoon in the shade."},
-  {"topic":"Daycare","question":"Should I bring food?","answer":"If your dog has lunch, bring it in a labelled tub. We provide fresh water all day. We only give treats if you've said that's fine."},
-  {"topic":"Daycare","question":"Will I get updates during the day?","answer":"Yes. We send a photo by email at lunchtime every day, and a short note about their day when you collect them."},
-  {"topic":"Daycare","question":"Can you give my dog medication?","answer":"Yes, we can give tablets or liquid medication if you bring it in the original packaging with written instructions. We can't give injections."},
-  {"topic":"Daycare","question":"What happens if my dog is hurt or unwell?","answer":"We call you straight away. All our carers have pet first aid training. In an emergency we take your dog to our local vet in Cotham and call you on the way. We're fully insured."},
-  {"topic":"Daycare","question":"Can someone else collect my dog?","answer":"Yes. Tell us their name in advance and we'll ask them to confirm it at the door."},
-  {"topic":"Grooming","question":"What does a full groom include?","answer":"A full groom includes a bath, blow-dry, full brush-out, a trim or clip to the style you'd like, nails and ear cleaning. It usually takes two to three hours."},
-  {"topic":"Grooming","question":"How long does a bath and brush take?","answer":"A bath and brush takes about an hour. It includes a shampoo, blow-dry, full brush-out and a check of nails and ears."},
-  {"topic":"Grooming","question":"Do you groom all breeds?","answer":"Yes, we groom all breeds and sizes. We don't offer hand-stripping. Very matted coats may need to be clipped short, and we'll always talk to you first."},
-  {"topic":"Grooming","question":"Do I need an appointment for a nail trim?","answer":"No. Nail trims are walk-in during opening hours and cost £10."},
-  {"topic":"Extras","question":"Do you offer pickup and drop-off from home?","answer":"Yes, within two miles of Cotham. It's £8 each way. Book it at least a day ahead."},
-  {"topic":"Extras","question":"Can my dog have a one-to-one walk?","answer":"Yes. A 30-minute one-to-one walk is £12 and can be added to any daycare day."},
-  {"topic":"Find us","question":"Where are you?","answer":"We're in Cotham, Bristol, ten minutes from Durdham Downs. We send the exact address and directions with your trial day confirmation."},
-  {"topic":"Find us","question":"Is there parking?","answer":"Yes, there's free parking right outside for drop-off and pickup."}
+  {
+  "topic": "Prices",
+  "question": "How much does daycare cost?",
+  "answer": "A full day is £28 for small and medium dogs (up to 25kg) and £34 for large dogs (over 25kg). A half day is £18 for any size. Prices include VAT."
+ },
+  {
+  "topic": "Prices",
+  "question": "How much is a half day?",
+  "answer": "A half day is £18 for any size of dog. Mornings run 7.30am to 12.30pm and afternoons 1.30pm to 6.30pm."
+ },
+  {
+  "topic": "Prices",
+  "question": "Do you sell packs or discounts?",
+  "answer": "A pack of ten full days is £260 for small and medium dogs (£26 a day) and £320 for large dogs (£32 a day). Either way you save £20 on ten single days. Packs last three months from the first day used and can be used on any weekday."
+ },
+  {
+  "topic": "Prices",
+  "question": "Can a pack be refunded or extended?",
+  "answer": "Packs can't be refunded. If your dog is ill or injured, we can extend the pack once by one month. Just ask before it runs out."
+ },
+  {
+  "topic": "Prices",
+  "question": "How much does grooming cost?",
+  "answer": "A bath and brush is £38 for small and medium dogs and £48 for large dogs. A full groom is £45 for small and medium dogs and £60 for large dogs. A nail trim is £10."
+ },
+  {
+  "topic": "Prices",
+  "question": "Is there a discount on grooming for daycare dogs?",
+  "answer": "Yes. Dogs in daycare get £5 off any groom on the same day, and we fit the groom in around their day."
+ },
+  {
+  "topic": "Prices",
+  "question": "How do I pay?",
+  "answer": "You pay by card at drop-off or collection. Packs are paid in full on the first day."
+ },
+  {
+  "topic": "Opening times",
+  "question": "What are your opening hours?",
+  "answer": "Daycare is open Monday to Friday, 7.30am to 6.30pm. On Saturdays we do grooming only, 9am to 3pm. We're closed on Sundays and bank holidays."
+ },
+  {
+  "topic": "Opening times",
+  "question": "When can I drop off and pick up?",
+  "answer": "Drop-off is between 7.30am and 9.30am, before the morning walk leaves. Pickup is any time from 4pm to 6.30pm. For a half day, mornings finish at 12.30pm and afternoons start at 1.30pm."
+ },
+  {
+  "topic": "Opening times",
+  "question": "Can I pick up late?",
+  "answer": "Late pickup until 7pm is £6 if you book it by the day before. An unbooked late pickup is £15. We can't keep dogs after 7pm."
+ },
+  {
+  "topic": "Opening times",
+  "question": "Are you open over Christmas and bank holidays?",
+  "answer": "We're closed on bank holidays and from 24 December to 1 January. We send a reminder to regular customers a month before."
+ },
+  {
+  "topic": "Trial days",
+  "question": "How does the free trial day work?",
+  "answer": "Every new dog starts with a free half-day trial, 9am to 1.30pm. Your dog meets the team and the group, joins the morning walk and has a quiet rest. We'll tell you honestly how they got on when you collect them."
+ },
+  {
+  "topic": "Trial days",
+  "question": "Do I need a trial day before booking?",
+  "answer": "Yes. Every new dog has a free trial day before their first booking, so we can check they're happy and safe in a group."
+ },
+  {
+  "topic": "Trial days",
+  "question": "When are trial days?",
+  "answer": "Trial days run on Tuesdays, Wednesdays and Fridays, starting at 9am. You can see the next free dates when you book online."
+ },
+  {
+  "topic": "Trial days",
+  "question": "What should I bring to the trial day?",
+  "answer": "Bring your dog on a lead with a collar and ID tag, their vaccination record, and lunch if they eat at midday. We provide water, bowls and beds."
+ },
+  {
+  "topic": "Booking",
+  "question": "How do I book?",
+  "answer": "Book a free trial day on our website. After the trial, you can book daycare or a groom online, and we confirm every request by email within a few hours."
+ },
+  {
+  "topic": "Booking",
+  "question": "Do I have to book a set number of days?",
+  "answer": "No. You can book single days whenever you need them, or buy a pack of ten if you come often. Regular weekly days can be held for you."
+ },
+  {
+  "topic": "Booking",
+  "question": "What is your cancellation policy?",
+  "answer": "Cancel daycare by 6pm the day before at no charge. Later cancellations are charged in full. For grooming, please give 24 hours' notice."
+ },
+  {
+  "topic": "Booking",
+  "question": "Are school holidays busy?",
+  "answer": "Yes, school holidays fill up first. Pack holders get first pick of school holiday places, so book early if you can."
+ },
+  {
+  "topic": "Puppies",
+  "question": "Do you take puppies?",
+  "answer": "Yes, from 16 weeks old, once they've had their second round of vaccinations. Puppies spend part of the day in a smaller, quieter group and have extra rest."
+ },
+  {
+  "topic": "Requirements",
+  "question": "What vaccinations does my dog need?",
+  "answer": "Dogs need up-to-date core vaccinations (distemper, parvovirus, hepatitis and leptospirosis) and a kennel cough vaccine. We check the record on the trial day."
+ },
+  {
+  "topic": "Requirements",
+  "question": "Does my dog need flea and worm treatment?",
+  "answer": "Yes. Please keep flea and worm treatment up to date. If we spot fleas, we'll call you to collect your dog."
+ },
+  {
+  "topic": "Requirements",
+  "question": "Does my dog need to be neutered?",
+  "answer": "Dogs over nine months old need to be neutered for daycare. Grooming is fine whether or not your dog is neutered."
+ },
+  {
+  "topic": "Requirements",
+  "question": "Do you take dogs that are nervous or reactive?",
+  "answer": "Many nervous dogs do well in a small, calm group. The trial day tells us whether daycare suits them. If it doesn't, we'll say so and suggest grooming visits or one-to-one walks instead."
+ },
+  {
+  "topic": "Daycare",
+  "question": "How big are the groups?",
+  "answer": "Each group has 12 dogs at most, matched by size and energy. There's always at least one carer for every six dogs."
+ },
+  {
+  "topic": "Daycare",
+  "question": "What does a day at daycare look like?",
+  "answer": "Drop-off is 7.30am to 9.30am. The morning walk leaves at 10am, then lunch and a quiet hour from 1pm. After that there's garden play and a shorter walk at 3pm, and pickup from 4pm."
+ },
+  {
+  "topic": "Daycare",
+  "question": "Where do the dogs walk?",
+  "answer": "Group walks go to Durdham Downs, ten minutes away. Dogs walk in small groups on long leads or off lead, depending on their recall, which we check on the trial day."
+ },
+  {
+  "topic": "Daycare",
+  "question": "Do you walk in the rain?",
+  "answer": "Yes, walks go ahead in the rain. We towel-dry every dog when they come back. In very hot weather we walk early and keep the afternoon in the shade."
+ },
+  {
+  "topic": "Daycare",
+  "question": "Should I bring food?",
+  "answer": "If your dog has lunch, bring it in a labelled tub. We provide fresh water all day. We only give treats if you've said that's fine."
+ },
+  {
+  "topic": "Daycare",
+  "question": "Will I get updates during the day?",
+  "answer": "Yes. We send a photo by email at lunchtime every day, and a short note about their day when you collect them."
+ },
+  {
+  "topic": "Daycare",
+  "question": "Can you give my dog medication?",
+  "answer": "Yes, we can give tablets or liquid medication if you bring it in the original packaging with written instructions. We can't give injections."
+ },
+  {
+  "topic": "Daycare",
+  "question": "What happens if my dog is hurt or unwell?",
+  "answer": "We call you straight away. All our carers have pet first aid training. In an emergency we take your dog to our local vet in Cotham and call you on the way. We're fully insured."
+ },
+  {
+  "topic": "Daycare",
+  "question": "Can someone else collect my dog?",
+  "answer": "Yes. Tell us their name in advance and we'll ask them to confirm it at the door."
+ },
+  {
+  "topic": "Grooming",
+  "question": "What does a full groom include?",
+  "answer": "A full groom includes a bath, blow-dry, full brush-out, a trim or clip to the style you'd like, nails and ear cleaning. It usually takes two to three hours."
+ },
+  {
+  "topic": "Grooming",
+  "question": "How long does a bath and brush take?",
+  "answer": "A bath and brush takes about an hour. It includes a shampoo, blow-dry, full brush-out and a check of nails and ears."
+ },
+  {
+  "topic": "Grooming",
+  "question": "Do you groom all breeds?",
+  "answer": "Yes, we groom all breeds and sizes. We don't offer hand-stripping. Very matted coats may need to be clipped short, and we'll always talk to you first."
+ },
+  {
+  "topic": "Grooming",
+  "question": "Do I need an appointment for a nail trim?",
+  "answer": "No. Nail trims are walk-in during opening hours and cost £10."
+ },
+  {
+  "topic": "Extras",
+  "question": "Do you offer pickup and drop-off from home?",
+  "answer": "Yes, within two miles of Cotham. It's £8 each way. Book it at least a day ahead."
+ },
+  {
+  "topic": "Extras",
+  "question": "Can my dog have a one-to-one walk?",
+  "answer": "Yes. A 30-minute one-to-one walk is £12 and can be added to any daycare day."
+ },
+  {
+  "topic": "Find us",
+  "question": "Where are you?",
+  "answer": "We're in Cotham, Bristol, ten minutes from Durdham Downs. We send the exact address and directions with your trial day confirmation."
+ },
+  {
+  "topic": "Find us",
+  "question": "Is there parking?",
+  "answer": "Yes, there's free parking right outside for drop-off and pickup."
+ },
+  {
+  "topic": "Opening times",
+  "question": "How long can my dog stay with you?",
+  "answer": "For daycare, your dog can stay from 7.30am drop-off until 6.30pm pickup, or until 7pm with a booked late pickup. That is up to 11 and a half hours. A half day is up to 5 hours. For longer, we offer overnight boarding for 1 to 21 nights."
+ },
+  {
+  "topic": "Boarding",
+  "question": "Do you offer boarding?",
+  "answer": "Yes. Dogs can board with us overnight for 1 to 21 nights, for example while you are on holiday. A carer stays overnight and we board up to 6 dogs at a time, so it stays calm."
+ },
+  {
+  "topic": "Boarding",
+  "question": "How much does boarding cost?",
+  "answer": "Boarding is £45 a night for small and medium dogs (up to 25kg) and £55 a night for large dogs (over 25kg). Daycare on the days in between is included."
+ },
+  {
+  "topic": "Boarding",
+  "question": "Is boarding more expensive at Christmas or in the school holidays?",
+  "answer": "Yes, there is a peak supplement of £5 a night over Christmas and the school holidays. These dates book up early, so please book as soon as you know your plans."
+ },
+  {
+  "topic": "Boarding",
+  "question": "What are the check-in and check-out times for boarding?",
+  "answer": "Check-in is between 4pm and 6.30pm and check-out is between 7.30am and 10am, Monday to Friday. We don't check dogs in or out at weekends."
+ },
+  {
+  "topic": "Boarding",
+  "question": "What is the longest and shortest boarding stay?",
+  "answer": "The shortest stay is 1 night and the longest is 21 nights."
+ },
+  {
+  "topic": "Boarding",
+  "question": "Where do dogs sleep when they board?",
+  "answer": "Boarding dogs sleep in a quiet, home-style room with their own bed, and a carer stays overnight. Small dogs and large dogs have separate sleeping areas."
+ },
+  {
+  "topic": "Boarding",
+  "question": "What should I pack for boarding?",
+  "answer": "Bring your dog's usual food portioned by day, any medication with written instructions, and a familiar blanket or toy. We provide beds, bowls and water."
+ },
+  {
+  "topic": "Boarding",
+  "question": "Will I get updates while my dog is boarding?",
+  "answer": "Yes, we send a photo and a short update by email every day of the stay."
+ },
+  {
+  "topic": "Boarding",
+  "question": "What is the boarding cancellation policy?",
+  "answer": "You can cancel boarding free of charge up to 7 days before check-in. After that, the first night is charged."
+ },
+  {
+  "topic": "Boarding",
+  "question": "Does my dog need a trial day before boarding?",
+  "answer": "Yes. Every new dog has a free trial day before their first stay, so we know they are happy and settled with us."
+ }
 ]
