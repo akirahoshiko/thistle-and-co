@@ -81,7 +81,7 @@ export async function summary(req: Request, env: Env): Promise<Response> {
     env.DB.prepare(`SELECT SUM(m.answered = 1) answered, SUM(m.answered = 0) forwarded FROM messages m JOIN conversations c ON c.id = m.conversation_id WHERE c.business_id = ? AND m.role = 'assistant' AND m.created_at >= ${since}`).bind(id),
     env.DB.prepare(`SELECT kind, name, summary, created_at FROM leads WHERE business_id = ? AND created_at >= ${since} ORDER BY id DESC LIMIT 20`).bind(id),
     env.DB.prepare(`SELECT question, times_asked FROM unanswered WHERE business_id = ? AND resolved = 0 AND last_asked >= ${since} ORDER BY times_asked DESC, last_asked DESC LIMIT 5`).bind(id),
-    env.DB.prepare(`SELECT f.topic, COUNT(*) n FROM messages m JOIN conversations c ON c.id = m.conversation_id, json_each(m.sources) s JOIN faq_entries f ON f.id = s.value WHERE c.business_id = ? AND m.created_at >= ${since} GROUP BY f.topic ORDER BY n DESC LIMIT 5`).bind(id),
+    env.DB.prepare(`SELECT f.topic, COUNT(*) n FROM messages m JOIN conversations c ON c.id = m.conversation_id JOIN faq_entries f ON f.id = json_extract(m.sources, '$[0]') WHERE m.answered = 1 AND c.business_id = ? AND m.created_at >= ${since} GROUP BY f.topic ORDER BY n DESC LIMIT 5`).bind(id),
   ]);
   const n = (r: D1Result, k: string) => Number((r.results[0] as Record<string, unknown>)?.[k] ?? 0);
   const answered = n(ans, 'answered'), forwarded = n(ans, 'forwarded');

@@ -1,0 +1,17 @@
+// Admin dashboard Worker. Deploy: npx wrangler deploy -c admin.wrangler.jsonc
+// Its whole workers.dev address is protected by Cloudflare Access; it shares the public Worker's database and search index.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "thistle-and-co-admin",
+  "main": "src/admin-worker.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "assets": { "directory": "./admin-public", "binding": "ASSETS" },
+  "vars": { "BUSINESS": "thistle", "ACCESS_TEAM_DOMAIN": "", "ACCESS_AUD": "" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "thistle-and-co-db", "database_id": "8bd46214-b20b-460d-a892-1335c0bcb436", "migrations_dir": "migrations" }
+  ],
+  "vectorize": [{ "binding": "FAQ_INDEX", "index_name": "thistle-faq" }],
+  "ai": { "binding": "AI" }
+}
