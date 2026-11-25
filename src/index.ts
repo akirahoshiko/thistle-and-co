@@ -4,6 +4,7 @@ import { Env, json } from './lib';
 import { handleChat } from './chat';
 import { reindex, unanswered } from './admin';
 import { widgetConfig, handoff, booking } from './leads';
+import { events, ack, summary } from './automation';
 
 // Other sites may call the public API only if a business has listed them in allowed_origins.
 async function allowedOrigin(req: Request, env: Env): Promise<string | null> {
@@ -44,6 +45,9 @@ export default {
       else if (p === '/api/chat' && req.method === 'POST') res = await handleChat(req, env);
       else if (p === '/api/handoff' && req.method === 'POST') res = await handoff(req, env);
       else if (p === '/api/booking' && req.method === 'POST') res = await booking(req, env);
+      else if (p === '/api/automation/events' && req.method === 'GET') res = await events(req, env);
+      else if (p === '/api/automation/events/ack' && req.method === 'POST') res = await ack(req, env);
+      else if (p === '/api/automation/summary' && req.method === 'GET') res = await summary(req, env);
       else if (p === '/api/admin/reindex' && req.method === 'POST') res = await reindex(req, env);
       else if (p === '/api/admin/unanswered' && req.method === 'GET') res = await unanswered(req, env);
       else res = json({ error: 'Not found' }, 404);

@@ -1,0 +1,114 @@
+{
+  "name": "Thistle & Co. · Monday summary",
+  "nodes": [
+    {
+      "id": "ea6558fd-00a6-4acc-ba3f-dfef31e62dd6",
+      "name": "Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        40
+      ],
+      "parameters": {
+        "content": "## Thistle & Co.: Monday summary\nEvery Monday at 8am (UK time), emails you the last 7 days: conversations, how many the assistant answered, the most asked topics, questions that still need an answer, and new leads.",
+        "height": 200,
+        "width": 420
+      }
+    },
+    {
+      "id": "4850edaa-0af0-488a-bef8-29790493a03d",
+      "name": "Monday 8am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc18f9e8-44b2-489a-82d1-d52453a3614d",
+      "name": "Get the week",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "url": "https://thistle-and-co.peaceomachunyiejiga.workers.dev/api/automation/summary?business=thistle",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "479afabc-f6cc-4f5b-8339-15bb26a5cdb5",
+      "name": "Email the summary",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "sendTo": "={{ $json.to }}",
+        "subject": "={{ $json.email.subject }}",
+        "emailType": "html",
+        "message": "={{ $json.email.html }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "Thistle & Co. assistant"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Monday 8am": {
+      "main": [
+        [
+          {
+            "node": "Get the week",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the week": {
+      "main": [
+        [
+          {
+            "node": "Email the summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/London",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "pinData": {},
+  "active": false
+}

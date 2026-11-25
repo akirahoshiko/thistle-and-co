@@ -6,6 +6,7 @@ export interface Env {
   AI: Ai;
   FAQ_INDEX: VectorizeIndex;
   ADMIN_TOKEN: string;
+  AUTOMATION_API_KEY: string;
 }
 
 export interface Business { id: string; name: string; lead_email: string; allowed_origins: string; settings: string }

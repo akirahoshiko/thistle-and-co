@@ -1,0 +1,57 @@
+{
+  "name": "Thistle & Co. · Error alerts",
+  "nodes": [
+    {
+      "id": "60915866-d0b1-4786-a79b-456ad340b454",
+      "name": "When a workflow fails",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "4fedf46a-fc4a-4dac-8755-3dd85d0d9b68",
+      "name": "Email me",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "sendTo": "peaceomachunyiejiga@gmail.com",
+        "subject": "=n8n: \"{{ $json.workflow.name }}\" failed",
+        "emailType": "text",
+        "message": "=The workflow \"{{ $json.workflow.name }}\" failed at {{ $json.execution.lastNodeExecuted }}.\n\nError: {{ $json.execution.error.message }}\n\nOpen it: {{ $json.execution.url }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "n8n"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When a workflow fails": {
+      "main": [
+        [
+          {
+            "node": "Email me",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/London",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "pinData": {},
+  "active": false
+}

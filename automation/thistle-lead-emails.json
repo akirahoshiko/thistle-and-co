@@ -1,0 +1,169 @@
+{
+  "name": "Thistle & Co. · Lead emails",
+  "nodes": [
+    {
+      "id": "97761d5f-2c89-4fb8-a937-9dc8c1740fc0",
+      "name": "Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        20
+      ],
+      "parameters": {
+        "content": "## Thistle & Co.: lead emails\nEvery minute, asks the website for new leads (chat hand-offs and booking requests). For each one it:\n1. emails you (the website writes the email; replying goes straight to the visitor)\n2. tells the website it was sent, so nobody is emailed twice\n\nCredentials: **Header Auth** named \"Thistle automation key\" (Name `Authorization`, Value `Bearer <AUTOMATION_API_KEY from PRIVATE-secrets.txt>`) and your Gmail account.",
+        "height": 260,
+        "width": 420
+      }
+    },
+    {
+      "id": "064cec72-2bf4-4993-898f-adaeb921c7bc",
+      "name": "Every minute",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "43d2156e-f8ff-472e-8b47-d54528085b34",
+      "name": "Get new leads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "url": "https://thistle-and-co.peaceomachunyiejiga.workers.dev/api/automation/events",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 20000
+        }
+      }
+    },
+    {
+      "id": "f4ab2380-cd7b-4c0b-ae24-ea46fbd68a41",
+      "name": "Split out items",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "fieldToSplitOut": "items",
+        "options": {}
+      }
+    },
+    {
+      "id": "88c50e38-598a-4b1c-9691-c0b3c1402714",
+      "name": "Email the owner",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "sendTo": "={{ $('Split out items').item.json.to }}",
+        "subject": "={{ $('Split out items').item.json.email.subject }}",
+        "emailType": "html",
+        "message": "={{ $('Split out items').item.json.email.html }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "Thistle & Co. assistant",
+          "replyTo": "={{ $('Split out items').item.json.replyTo }}"
+        }
+      }
+    },
+    {
+      "id": "1aa50659-e64b-4e94-bb87-a4ffb297649c",
+      "name": "Mark as sent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://thistle-and-co.peaceomachunyiejiga.workers.dev/api/automation/events/ack",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ids: [$('Split out items').item.json.id] }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every minute": {
+      "main": [
+        [
+          {
+            "node": "Get new leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get new leads": {
+      "main": [
+        [
+          {
+            "node": "Split out items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split out items": {
+      "main": [
+        [
+          {
+            "node": "Email the owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email the owner": {
+      "main": [
+        [
+          {
+            "node": "Mark as sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/London",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "pinData": {},
+  "active": false
+}
