@@ -79,7 +79,7 @@ async function api(req: Request, env: AdminEnv, path: string, who: string): Prom
     const c = await DB.prepare('SELECT id FROM conversations WHERE id = ? AND business_id = ?').bind(conv[1], B).first();
     if (!c) return json({ error: 'Conversation not found.' }, 404);
     const { results } = await DB.prepare(`SELECT m.role, m.content, m.answered, m.created_at,
-        (SELECT group_concat(f.topic, ', ') FROM json_each(m.sources) s JOIN faq_entries f ON f.id = s.value) topics
+        (SELECT group_concat(t, ', ') FROM (SELECT DISTINCT f.topic t FROM json_each(m.sources) s JOIN faq_entries f ON f.id = s.value)) topics
       FROM messages m WHERE m.conversation_id = ? ORDER BY m.id`).bind(conv[1]).all();
     return json({ messages: results });
   }
