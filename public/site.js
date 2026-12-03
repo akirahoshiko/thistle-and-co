@@ -1,3 +1,4 @@
+document.documentElement.classList.add('js');
 (function () {
   // Site-only behaviour. The chat itself is the widget loaded at the end of the page.
   function openAssistant() { if (window.SiteAssistant) window.SiteAssistant.open(); }
@@ -40,6 +41,9 @@
   DAYS.daycare[1].push(1); DAYS.groom[6].push(1); // one day already full, as a real diary would have
   var nextTrial = document.getElementById('next-trial');
   if (nextTrial) nextTrial.textContent = DAYS.trial[0][0] + ' ' + DAYS.trial[0][1] + ', 9am';
+  // The same dates on the trial tile and the "Coming up" card.
+  var trialList = DAYS.trial.slice(0, 3).map(function (d) { return d[0] + ' ' + d[1].split(' ')[0]; }).join(', ') + ' ' + DAYS.trial[2][1].split(' ')[1];
+  ['trial-row', 'trial-days'].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = trialList; });
   var OPTS = {
     daycare: [['full', 'Full day', '7.30am to 6.30pm'], ['am', 'Half day, morning', '7.30am to 12.30pm'], ['pm', 'Half day, afternoon', '1.30pm to 6.30pm'], ['pack', 'Pack of ten full days', 'First day on the date you pick']],
     groom: [['bath', 'Bath and brush', 'About an hour'], ['full', 'Full groom', 'Bath, brush, trim, nails and ears']]
@@ -159,3 +163,72 @@
 })();
 ;
 /* Menu highlight follows the section on screen; clicking a link highlights it straight away. */(function(){var links=[].slice.call(document.querySelectorAll(".menu a[href^='#']"));if(!links.length)return;var hold=0,t;function set(id){links.forEach(function(a){var on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")})}function spy(){if(hold)return;var line=innerHeight*0.35,best="top",bestTop=-1e9;links.forEach(function(a){var el=document.getElementById(a.getAttribute("href").slice(1));if(!el)return;var top=el.getBoundingClientRect().top;if(top<=line&&top>bestTop){bestTop=top;best=el.id}});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4){var last=links[links.length-1].getAttribute("href").slice(1);best=last}set(best)}addEventListener("scroll",function(){if(hold){clearTimeout(t);t=setTimeout(function(){hold=0;spy()},150)}else spy()},{passive:true});document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='#']");if(!a)return;var id=a.getAttribute("href").slice(1);if(!document.getElementById(id))return;hold=1;set(id);clearTimeout(t);t=setTimeout(function(){hold=0;spy()},1200)});spy()})();
+
+;
+(function () {
+  // Gentle motion: fade sections in, count the stats up, fill the day timeline as you scroll.
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rv = [].slice.call(document.querySelectorAll('[data-rv]'));
+  if (!('IntersectionObserver' in window) || reduce) { rv.forEach(function (el) { el.classList.add('in'); }); }
+  else {
+    var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px' });
+    rv.forEach(function (el) { io.observe(el); });
+  }
+  var stats = document.querySelector('.stats');
+  if (stats && 'IntersectionObserver' in window && !reduce) {
+    var nums = [].slice.call(stats.querySelectorAll('b')).filter(function (b) { return /^d+(:d+)?$/.test(b.textContent.trim()); });
+    var finals = nums.map(function (b) { return b.textContent.trim(); });
+    var so = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return; so.disconnect();
+      var t0 = performance.now();
+      (function tick(t) {
+        var k = Math.min(1, (t - t0) / 1100), ease = 1 - Math.pow(1 - k, 3);
+        nums.forEach(function (b, i) { b.textContent = finals[i].replace(/d+$/, function (n) { return String(Math.round(+n * ease)); }); });
+        if (k < 1) requestAnimationFrame(tick);
+      })(t0);
+    }, { threshold: .5 });
+    so.observe(stats);
+  }
+  var day = document.querySelector('.day'), steps = day ? [].slice.call(day.querySelectorAll('.step')) : [];
+  function fill() {
+    if (!day || innerWidth <= 640) return;
+    var r = day.getBoundingClientRect(), k = Math.max(0, Math.min(1, (innerHeight * 0.8 - r.top) / (innerHeight * 0.55)));
+    day.style.setProperty('--fill', (k * 100).toFixed(1) + '%');
+    steps.forEach(function (st, i) { st.classList.toggle('on', k >= i / Math.max(1, steps.length - 1) - 0.001); });
+  }
+  if (day && !reduce) { addEventListener('scroll', fill, { passive: true }); addEventListener('resize', fill); fill(); }
+})();
+;
+(function () {
+  // The assistant showcase: real answers from the same assistant as the chat button.
+  var thread = document.getElementById('sc-thread'), form = document.getElementById('sc-form'), input = document.getElementById('sc-q');
+  if (!thread || !form) return;
+  var conv = null, busy = false;
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function add(cls, html) { var d = document.createElement('div'); d.className = cls; d.innerHTML = html; thread.appendChild(d); thread.scrollTop = thread.scrollHeight; return d; }
+  function ask(text) {
+    text = String(text || '').trim().slice(0, 500);
+    if (!text || busy) return; busy = true;
+    add('me', esc(text));
+    var row = add('bot', '<div class="bub typing" aria-label="Typing"><i></i><i></i><i></i></div>');
+    fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ business: 'thistle', message: text, conversationId: conv, page: '/#ask' }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        conv = j.conversationId || conv;
+        var b = row.querySelector('.bub'); b.classList.remove('typing'); b.removeAttribute('aria-label');
+        if (j.kind === 'answer') b.innerHTML = esc(j.text) + (j.sources && j.sources.length ? '<div class="src">' + j.sources.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '');
+        else {
+          b.innerHTML = esc(j.text || j.error || 'Something went wrong. Please try again.') + (j.form ? '<br><button type="button" class="sc-hand">Leave your email</button>' : '');
+          var h = b.querySelector('.sc-hand'); if (h) h.addEventListener('click', function () { if (window.SiteAssistant) window.SiteAssistant.ask(text); });
+        }
+      })
+      .catch(function () { var b = row.querySelector('.bub'); b.classList.remove('typing'); b.textContent = 'Something went wrong. Please try again.'; })
+      .then(function () { busy = false; thread.scrollTop = thread.scrollHeight; });
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); input.value = ''; });
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest && e.target.closest('[data-ask]'); if (!c) return;
+    ask(c.getAttribute('data-ask'));
+    if (c.closest('.marquee')) document.querySelector('.show-chat').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+})();

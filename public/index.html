@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Dog daycare, boarding and grooming in Cotham, Bristol. Small groups, two walks a day and a quiet afternoon rest."><meta name="robots" content="noindex"><title>Thistle &amp; Co.</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"><style>:root{
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Dog daycare, boarding and grooming in Cotham, Bristol. Small groups, two walks a day and a quiet afternoon rest."><meta name="robots" content="noindex"><title>Thistle &amp; Co.</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"><style>:root{
  --bg:#EEF1EA;--white:#FFFFFF;--ink:#17211A;--body:#4E5A50;--muted:#5E6A60;--line:#DFE5DA;
  --moss:#2F4A35;--moss-2:#3F6147;--leaf:#B7E07A;--leaf-ink:#24391F;--mist:#DCE8D6;--sand:#F1E9DA;--sky:#DDE9F0;--peach:#F7E0D2;
  --r-lg:32px;--r-md:24px;--r-sm:16px;--gap:24px;
@@ -620,33 +620,235 @@ a:focus-visible,[role=button]:focus-visible,button:focus-visible,input:focus-vis
 .fld input{display:block;width:100%;border:0;outline:0;font:inherit;font-size:16px;background:transparent;color:var(--ink)}
 .preview-note{font-size:11px;color:var(--muted);text-align:center;padding:0 16px 10px}
 .sr{position:absolute;left:-9999px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.typing i{animation:none}}.inl{display:flex;flex-direction:column;gap:8px;margin-left:32px;padding:12px;border:1px solid #E7ECE4;border-radius:14px;background:#fff}.inl .fld{padding:7px 12px}.inl .fld input{font-size:14px}.inl .cta-full{height:42px}.inl .note{font-size:11.5px;padding:0}.ph-form{margin-left:26px;display:flex;align-items:center;justify-content:space-between;height:32px;padding:0 4px 0 10px;border:1px solid #DCE3D8;border-radius:10px;font-size:11.5px;color:#7A8478;cursor:pointer}.ph-form b{height:24px;display:grid;place-items:center;padding:0 10px;border-radius:7px;background:var(--moss);color:#fff;font-weight:500;font-size:11px}@media (min-width:1025px){.svc{grid-column:span 3}.svc .img{height:220px}}@media (min-width:900px) and (max-width:1024px){.svc,.svc.dark{grid-column:span 6}}.bk-seg{flex-wrap:wrap}@media (max-width:640px){.prices .ptop .seg{display:flex;flex-wrap:wrap;gap:2px}.prices .ptop .seg span{padding:0 12px;height:36px;font-size:13.5px}}</style></head><body><div class="wrap"><div class="navbar"><header class="nav"><a class="logo" href="#top" aria-label="Thistle & Co., back to the top"><span class="mark"><svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 30V17"/><path d="M16 25c-3-.4-5.6-2.3-6.6-5.4 3 .1 5.4 1.8 6.6 4.2M16 22.5c2.6-.6 4.9-2.6 5.6-5.4-2.8.3-4.9 2-5.6 4.3"/><path d="M11.6 17h8.8c0-3.4-2-5.6-4.4-5.6s-4.4 2.2-4.4 5.6z"/><path d="M12.2 13.2 10 9.6M14.4 11.8 13.6 7.4M16 11.4V6.6M17.6 11.8l.8-4.4M19.8 13.2 22 9.6"/></svg></span>Thistle &amp; Co.</a>
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.typing i{animation:none}}.inl{display:flex;flex-direction:column;gap:8px;margin-left:32px;padding:12px;border:1px solid #E7ECE4;border-radius:14px;background:#fff}.inl .fld{padding:7px 12px}.inl .fld input{font-size:14px}.inl .cta-full{height:42px}.inl .note{font-size:11.5px;padding:0}.ph-form{margin-left:26px;display:flex;align-items:center;justify-content:space-between;height:32px;padding:0 4px 0 10px;border:1px solid #DCE3D8;border-radius:10px;font-size:11.5px;color:#7A8478;cursor:pointer}.ph-form b{height:24px;display:grid;place-items:center;padding:0 10px;border-radius:7px;background:var(--moss);color:#fff;font-weight:500;font-size:11px}@media (min-width:1025px){.svc{grid-column:span 3}.svc .img{height:220px}}@media (min-width:900px) and (max-width:1024px){.svc,.svc.dark{grid-column:span 6}}.bk-seg{flex-wrap:wrap}@media (max-width:640px){.prices .ptop .seg{display:flex;flex-wrap:wrap;gap:2px}.prices .ptop .seg span{padding:0 12px;height:36px;font-size:13.5px}}
+/* ================= v6: 2026 refresh ================= */
+/* Hero: bigger, lighter type; the photo takes the whole right half */
+.hx{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);min-height:min(760px,calc(100vh - 120px));padding:0}
+.hx-copy{grid-column:1/span 6;padding:56px 0 48px 56px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative;z-index:2}
+.hx-title{font-size:clamp(48px,5.8vw,82px);line-height:1;letter-spacing:-.045em;font-weight:400;margin-top:24px;text-wrap:balance}
+.hx-copy .p{margin-top:24px;max-width:440px;font-size:17px}.hx-copy .cta{margin-top:32px}.hx-copy .proof{margin-top:32px}
+.hx-photo{grid-column:7/span 6;position:relative;margin:12px 12px 12px 0;border-radius:calc(var(--r-lg) - 8px);background:url(p-hero-big.jpg) 58% 62%/cover;min-height:520px}
+.hx-card{position:absolute;background:rgba(255,255,255,.94);border-radius:18px;padding:12px 16px;box-shadow:0 18px 40px -22px rgba(23,33,26,.5);display:flex;align-items:center;gap:12px}
+.hx-card small{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.hx-card b{display:block;font-size:16px;font-weight:500;letter-spacing:-.01em;line-height:1.3}
+.hc1{top:24px;left:24px;display:block}
+.hc2{left:24px;bottom:24px}
+.live{width:10px;height:10px;border-radius:50%;background:#5FA845;box-shadow:0 0 0 0 rgba(95,168,69,.5);animation:livepulse 2s infinite;flex:none}
+@keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(95,168,69,.55)}70%{box-shadow:0 0 0 10px rgba(95,168,69,0)}100%{box-shadow:0 0 0 0 rgba(95,168,69,0)}}
+.spin{position:absolute;right:24px;top:24px;width:124px;height:124px;display:grid;place-items:center;cursor:pointer}
+.spin svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 24s linear infinite}
+.spin-mid{position:relative;width:46px;height:46px;border-radius:50%;background:var(--moss);color:#fff;display:grid;place-items:center;transition:transform .3s}
+.spin:hover .spin-mid{transform:rotate(45deg) scale(1.06)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Trust strip */
+.trust{display:grid;grid-template-columns:repeat(5,1fr);margin-top:16px;background:var(--white);border-radius:var(--r-md);padding:20px 4px}
+.trust div{display:flex;align-items:center;gap:12px;padding:0 18px;font-size:14.5px;font-weight:500;line-height:1.35}
+.trust div+div{border-left:1px solid var(--line)}
+.trust i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--mist);color:var(--moss)}
+.trust div:nth-child(2) i{background:var(--sand)}
+.trust div:nth-child(3) i{background:var(--sky)}
+.trust div:nth-child(4) i{background:var(--peach)}
+
+/* Services: bento grid */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:290px 290px auto;gap:var(--gap)}
+.bt{position:relative;border-radius:var(--r-md);overflow:hidden;cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.bt:hover{transform:translateY(-4px);box-shadow:0 30px 60px -36px rgba(23,33,26,.55)}
+.bt h3{font-size:clamp(24px,2.3vw,32px);font-weight:400;letter-spacing:-.03em;line-height:1.1}
+.bt p{margin-top:10px;font-size:15px;line-height:1.55;color:var(--body);max-width:320px}
+.bt .chip{height:30px;font-size:12.5px}
+.bt-day{grid-column:1/span 7;grid-row:1/span 2;background:url(p-daycare.jpg) 30% 50%/cover;color:#fff;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:28px}
+.bt-day::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,33,26,0) 40%,rgba(23,33,26,.78));transition:opacity .45s}
+.bt-day>*{position:relative}
+.bt-day .go{position:absolute;top:24px;right:24px}
+.bt-day h3{font-size:clamp(32px,3.4vw,48px)}
+.bt-day p{color:rgba(255,255,255,.86)}
+.bt-side{grid-column:8/span 5;display:grid;grid-template-columns:1fr 42%}
+.bt-side .tx{padding:26px 8px 24px 28px;display:flex;flex-direction:column;align-items:flex-start}
+.bt-side .tx h3{margin-top:18px}
+.bt-side .tx .go{margin-top:auto}
+.bt-side .ph{margin:10px;border-radius:calc(var(--r-md) - 8px);background-size:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.bt:hover .ph{transform:scale(1.03)}
+.tint-peach{background:var(--peach)}
+.tint-sky{background:var(--sky)}
+.bt-trial{grid-column:1/-1;background:var(--moss);color:#fff;display:flex;align-items:center;gap:28px;padding:12px 28px 12px 12px}
+.bt-trial .ph{width:180px;height:132px;border-radius:calc(var(--r-md) - 8px);background-size:cover;flex:none}
+.bt-trial .tx{flex:1}
+.bt-trial h3{margin-top:12px}
+.bt-trial p{color:#C9D6C6;margin-top:6px}
+.bt-trial .next{text-align:right;padding-right:8px}
+.bt-trial .next small{display:block;font-size:12.5px;color:#C9D6C6}
+.bt-trial .next b{display:block;font-size:18px;font-weight:500;margin-top:4px;white-space:nowrap}
+
+/* About: the team */
+.team-lab{margin-top:28px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.mate{display:flex;align-items:center;gap:12px;background:var(--white);border-radius:var(--r-sm);padding:12px}
+.mono{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:500;color:var(--moss);flex:none}
+.mate b{display:block;font-size:15px;font-weight:500}
+.mate small{display:block;font-size:12.5px;line-height:1.35;color:var(--muted)}
+
+/* Stats: numbers count up */
+.stats b{font-variant-numeric:tabular-nums}
+
+/* A day here: line fills as you scroll */
+.day::after{content:"";position:absolute;left:0;top:27px;height:2px;width:var(--fill,0%);background:var(--moss);border-radius:2px;transition:width .15s linear}
+.step .t{transition:background .3s,color .3s}
+
+/* Assistant showcase */
+.assist.show{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);background:var(--moss);color:#fff;border-radius:var(--r-lg);padding:64px 56px 0;overflow:hidden;position:relative}
+.show::before{content:"";position:absolute;right:-180px;top:-200px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(183,224,122,.22),rgba(183,224,122,0) 65%);pointer-events:none}
+.show-copy{grid-column:1/span 5;align-self:center;position:relative}
+.show-copy .h-xl{margin-top:18px;color:#fff}
+.show-copy .accent{color:var(--leaf)}
+.show-copy .p{margin-top:20px;color:#D3DECF}
+.show-feat{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.show-feat li{display:flex;align-items:center;gap:12px;font-size:15px;color:#E9F0E6}
+.show-feat li::before{content:"";width:22px;height:22px;border-radius:50%;flex:none;background:var(--leaf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2324391F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/13px no-repeat}
+.show-chat{grid-column:7/span 6;background:#fff;color:var(--ink);border-radius:var(--r-md);box-shadow:0 40px 80px -40px rgba(0,0,0,.55);display:flex;flex-direction:column;height:500px;position:relative}
+.sc-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.sc-av{width:38px;height:38px;border-radius:50%;background:url(p-groom.jpg) center 30%/cover;flex:none;position:relative}
+.sc-av::after{content:"";position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#5FA845;border:2px solid #fff}
+.sc-head b{display:block;font-size:15px;font-weight:500}
+.sc-head small{display:block;font-size:12.5px;color:var(--muted)}
+.sc-live{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:var(--mist);font-size:12px;font-weight:500;color:var(--moss)}
+.sc-live i{width:7px;height:7px;border-radius:50%;background:#5FA845;animation:livepulse 2s infinite}
+.sc-thread{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.sc-thread .me{animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+.sc-thread .bot{animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+.sc-thread .bub{background:#EEF4EA}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.sc-thread .typing{display:inline-flex;gap:4px;padding:14px 16px}
+.sc-thread .typing i{width:6px;height:6px;border-radius:50%;background:var(--moss-2);opacity:.4;animation:tb 1s infinite}
+.sc-thread .typing i:nth-child(2){animation-delay:.15s}
+.sc-thread .typing i:nth-child(3){animation-delay:.3s}
+.sc-hand{display:inline-flex;margin-top:10px;height:34px;align-items:center;padding:0 14px;border-radius:999px;border:0;background:var(--moss);color:#fff;font:500 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.sc-chips{display:flex;gap:8px;padding:0 20px 12px;flex-wrap:wrap}
+.sc-chips button,.mq-track button{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 13px 'Plus Jakarta Sans',sans-serif;color:var(--moss);cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
+.sc-chips button:hover{background:var(--mist);border-color:var(--mist)}
+.sc-input{display:flex;gap:8px;margin:0 16px 16px;padding:6px 6px 6px 16px;border:1px solid var(--line);border-radius:16px}
+.sc-input:focus-within{border-color:var(--moss-2)}
+.sc-input input{flex:1;border:0;outline:0;font:400 15px 'Plus Jakarta Sans',sans-serif;background:transparent;min-width:0}
+.sc-input button{width:38px;height:38px;border-radius:12px;border:0;background:var(--moss);color:#fff;display:grid;place-items:center;cursor:pointer}
+.marquee{grid-column:1/-1;margin:48px -56px 0;padding:18px 0;border-top:1px solid rgba(255,255,255,.12);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;gap:10px;width:max-content;animation:mq 40s linear infinite}
+.marquee:hover .mq-track,.marquee:focus-within .mq-track{animation-play-state:paused}
+.mq-track button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#E9F0E6}
+.mq-track button:hover{background:rgba(255,255,255,.16)}
+@keyframes mq{to{transform:translateX(calc(-50% - 5px))}}
+
+/* Gentle reveals (only when scripts run) */
+.js [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.js [data-rv].in{opacity:1;transform:none}
+.bento .bt:nth-child(2){transition-delay:.06s}
+.bento .bt:nth-child(3){transition-delay:.12s}
+
+@media (prefers-reduced-motion:reduce){
+ .spin svg,.mq-track,.live,.sc-live i,.sc-thread .typing i{animation:none}
+ .js [data-rv]{opacity:1;transform:none;transition:none}
+ .bt,.bt .ph{transition:none}
+}
+
+/* Tablet */
+@media (min-width:641px) and (max-width:1024px){
+ .hx{min-height:0}
+ .hx-copy{grid-column:1/span 7;padding:56px 0 48px 40px}
+ .hx-photo{grid-column:8/span 5}
+ .hx-title{font-size:clamp(44px,6.4vw,64px)}
+ .spin{width:100px;height:100px}
+ .trust{grid-template-columns:repeat(3,1fr);row-gap:16px}
+ .trust div:nth-child(4){border-left:0}
+ .bento{grid-template-rows:auto}
+ .bt-day{grid-column:1/-1;grid-row:auto;min-height:420px}
+ .bt-side{grid-column:span 6;grid-template-columns:1fr;grid-template-rows:auto 200px}
+ .bt-side .tx{padding:24px 24px 12px}
+ .bt-side .tx .go{position:absolute;top:20px;right:20px;margin:0}
+ .bt-trial .next{display:none}
+ .team{grid-template-columns:1fr}
+ .assist.show{padding:48px 40px 0}
+ .show-copy,.show-chat{grid-column:1/-1}
+ .show-chat{margin-top:12px}
+ .marquee{margin:40px -40px 0}
+}
+
+/* Phone */
+@media (max-width:640px){
+ .hx{display:flex;flex-direction:column;min-height:0;border-radius:28px}
+ .hx-copy{padding:28px 20px 8px}
+ .hx-copy .chip{height:auto;min-height:30px;padding:6px 14px;line-height:1.35}
+ .hx-title{font-size:clamp(40px,11.5vw,52px);margin-top:20px}
+ .hx-copy .p{font-size:16px;margin-top:18px}
+ .hx-copy .cta{flex-wrap:wrap}
+ .hx-photo{margin:16px 10px 10px;min-height:380px;background-image:url(p-hero.jpg);background-position:60% 70%}
+ .hx-card{padding:10px 12px;border-radius:14px}
+ .hx-card b{font-size:14.5px}
+ .hc1{top:14px;left:14px;right:112px}
+ .hc2{left:14px;bottom:14px}
+ .spin{width:88px;height:88px;right:14px;top:14px}
+ .spin-mid{width:36px;height:36px}
+ .trust{grid-template-columns:1fr 1fr;padding:8px 0}
+ .trust div{padding:14px 14px;font-size:13.5px}
+ .trust div+div{border-left:0}
+ .trust div:nth-child(2n){border-left:1px solid var(--line)}
+ .trust div:nth-child(n+3){border-top:1px solid var(--line)}
+ .trust div:last-child{grid-column:1/-1;border-left:0}
+ .bento{display:flex;flex-direction:column}
+ .bt-day{min-height:380px;padding:22px}
+ .bt-side{display:flex;flex-direction:column-reverse}
+ .bt-side .ph{height:200px;margin:10px 10px 0}
+ .bt-side .tx{padding:20px 20px 22px;position:relative}
+ .bt-side .tx .go{position:absolute;top:16px;right:16px;margin:0}
+ .bt-trial{flex-direction:column;align-items:flex-start;gap:16px;padding:10px 10px 22px}
+ .bt-trial .ph{width:100%;height:180px}
+ .bt-trial .tx{padding:0 12px}
+ .bt-trial .next{text-align:left;padding:0 12px}
+ .bt-trial>.go{position:absolute;top:22px;right:22px}
+ .team{grid-template-columns:1fr}
+ .assist.show{display:flex;flex-direction:column;padding:32px 16px 0;border-radius:28px}
+ .show-chat{height:470px;margin-top:28px}
+ .sc-thread{padding:16px}
+ .sc-chips{padding:0 14px 10px}
+ .marquee{margin:28px -16px 0}
+}
+</style></head><body><div class="wrap"><div class="navbar"><header class="nav"><a class="logo" href="#top" aria-label="Thistle & Co., back to the top"><span class="mark"><svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 30V17"/><path d="M16 25c-3-.4-5.6-2.3-6.6-5.4 3 .1 5.4 1.8 6.6 4.2M16 22.5c2.6-.6 4.9-2.6 5.6-5.4-2.8.3-4.9 2-5.6 4.3"/><path d="M11.6 17h8.8c0-3.4-2-5.6-4.4-5.6s-4.4 2.2-4.4 5.6z"/><path d="M12.2 13.2 10 9.6M14.4 11.8 13.6 7.4M16 11.4V6.6M17.6 11.8l.8-4.4M19.8 13.2 22 9.6"/></svg></span>Thistle &amp; Co.</a>
 <nav class="menu"><a class="on" href="#top">Home</a><a href="#services">Services</a><a href="#prices">Prices</a><a href="#day">A day here</a><a href="#find">Find us</a></nav>
-<div class="navr"><a class="btn sm primary navbook" data-book="trial" role="button" tabindex="0">Book a visit<span class="go"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a><span class="burger" id="burger" role="button" tabindex="0" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12M4 13h12"/></svg></span></div></header></div><section class="hero" id="top"><div class="grid">
- <div class="hero-copy">
+<div class="navr"><a class="btn sm primary navbook" data-book="trial" role="button" tabindex="0">Book a visit<span class="go"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a><span class="burger" id="burger" role="button" tabindex="0" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12M4 13h12"/></svg></span></div></header></div><section class="hero hx" id="top">
+ <div class="hx-copy">
   <span class="chip"><span class="dot"></span>Dog daycare, boarding and grooming in Bristol</span>
-  <h1 class="h-xxl">Calm days, <span class="accent">proper grooms</span> and happy dogs.</h1>
+  <h1 class="hx-title">Calm days, <span class="accent">proper grooms</span> and happy dogs.</h1>
   <p class="p">Small groups, two walks a day and a quiet afternoon rest, with the same faces at the door every visit.</p>
   <div class="cta"><a class="btn primary" data-book="trial" role="button" tabindex="0">Book a free trial day<span class="go"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a><a class="btn ghost" href="#prices">See prices</a></div>
   <div class="proof"><div class="faces"><span style="background-image:url(p-groom.jpg)"></span><span style="background-image:url(p-white.jpg)"></span><span style="background-image:url(p-trial.jpg)"></span></div><div><b>Groups of up to 12 dogs</b><span class="small">Matched by size and energy, never mixed at random</span></div></div>
  </div>
- <div class="hero-art"><div class="halo"></div><div class="arch"></div>
-  <div class="badge b1"><span class="bi" style="background:var(--mist)"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.8 1.6"/></svg></span><div><b>7.30 to 6.30</b><small>Monday to Friday</small></div></div>
-  <div class="badge b2"><span class="bi" style="background:var(--sand)"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16c3-1 5-3.5 6-7M10 9c1.5 2 3.5 3 6 3M8 5.5a1.5 1.5 0 1 0 0-.01"/></svg></span><div><b>2 walks</b><small>every day, rain or shine</small></div></div>
-  <div class="badge b3"><span class="th"></span><div><small>Next free trial day</small><b id="next-trial">Tue, Wed or Fri, 9am</b></div></div>
+ <div class="hx-photo" role="img" aria-label="A spaniel resting on a sofa">
+  <div class="hx-card hc1"><small>Open</small><b>Mon to Fri, 7.30 to 6.30</b></div>
+  <div class="hx-card hc2"><span class="live"></span><div><small>Next free trial day</small><b id="next-trial">Tue, Wed or Fri, 9am</b></div></div>
+  <a class="spin" data-book="trial" role="button" tabindex="0" aria-label="Book a free trial day"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><circle cx="60" cy="60" r="60" fill="#B7E07A"/><text font-size="10.4" letter-spacing="2.6" font-weight="600" fill="#24391F" font-family="Plus Jakarta Sans, sans-serif"><textPath href="#ring">FREE TRIAL DAY &#183; COTHAM, BRISTOL &#183; </textPath></text></svg><span class="spin-mid"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a>
  </div>
-</div></section><section class="sec" id="services"><div class="sec-head"><div class="l"><span class="chip leaf">Our services</span><h2 class="h-xl">Everything your dog needs, under one roof.</h2></div><p class="r p">Daycare by the day, boarding while you are away, and a groom on the same day if they need one.</p></div>
-<div class="grid">
- <article class="svc" data-book="daycare" role="button" tabindex="0" aria-label="Book daycare"><div class="img" style="background-image:url(p-daycare.jpg);background-position:30% 50%"><span class="go"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span><span class="chip">From £28 a day</span></div><div class="txt"><h3 class="h-m">Daycare</h3><p>Two group walks, play in small groups and a proper rest after lunch.</p></div></article>
- <article class="svc" data-book="groom" role="button" tabindex="0" aria-label="Book a groom"><div class="img" style="background-image:url(p-groom.jpg);background-position:center 30%"><span class="go"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span><span class="chip">From £38</span></div><div class="txt"><h3 class="h-m">Grooming</h3><p>Bath, brush, trim and nails, done calmly and never rushed.</p></div></article>
- <article class="svc" data-book="board" role="button" tabindex="0" aria-label="Book boarding"><div class="img" style="background-image:url(p-board.jpg);background-position:center 55%"><span class="go"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span><span class="chip">From £45 a night</span></div><div class="txt"><h3 class="h-m">Boarding</h3><p>Overnight stays in a calm, home-style room, with a carer on site.</p></div></article>
- <article class="svc dark" data-book="trial" role="button" tabindex="0" aria-label="Book a trial day"><div class="img" style="background-image:url(p-trial.jpg);background-position:center 45%"><span class="go"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span><span class="chip leaf">Free</span></div><div class="txt"><h3 class="h-m">Trial day</h3><p>A half day for new dogs, so we can get to know each other first.</p></div></article>
+</section>
+<section class="trust" aria-label="Why owners trust us">
+ <div><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/><path d="M12 10v5M9.5 12.5h5"/></svg></i>Pet first aid trained</div>
+ <div><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></i>Fully insured</div>
+ <div><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg></i>1 carer for every 6 dogs</div>
+ <div><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i>A photo every lunchtime</div>
+ <div><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="m9 13 2 2 4-4"/></svg></i>Vaccinations checked</div>
+</section><section class="sec" id="services"><div class="sec-head" data-rv><div class="l"><span class="chip leaf">Our services</span><h2 class="h-xl">Everything your dog needs, under one roof.</h2></div><p class="r p">Daycare by the day, boarding while you are away, and a groom on the same day if they need one.</p></div>
+<div class="bento">
+ <article class="bt bt-day" data-book="daycare" role="button" tabindex="0" aria-label="Book daycare" data-rv><span class="chip">From £28 a day</span><span class="go"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span><div class="tx"><h3>Daycare</h3><p>Two group walks, play in small groups and a proper rest after lunch.</p></div></article>
+ <article class="bt bt-side tint-peach" data-book="groom" role="button" tabindex="0" aria-label="Book a groom" data-rv><div class="tx"><span class="chip">From £38</span><h3>Grooming</h3><p>Bath, brush, trim and nails, done calmly and never rushed.</p><span class="go dark"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></div><div class="ph" style="background-image:url(p-groom.jpg);background-position:center 30%"></div></article>
+ <article class="bt bt-side tint-sky" data-book="board" role="button" tabindex="0" aria-label="Book boarding" data-rv><div class="tx"><span class="chip">From £45 a night</span><h3>Boarding</h3><p>Overnight stays in a calm, home-style room, with a carer on site.</p><span class="go dark"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></div><div class="ph" style="background-image:url(p-board.jpg);background-position:center 55%"></div></article>
+ <article class="bt bt-trial" data-book="trial" role="button" tabindex="0" aria-label="Book a free trial day" data-rv><div class="ph" style="background-image:url(p-trial.jpg);background-position:center 40%"></div><div class="tx"><span class="chip leaf">Free</span><h3>Start with a trial day</h3><p>A half day for new dogs, so we can get to know each other first.</p></div><div class="next"><small>Next trial days</small><b id="trial-row">Tue, Wed and Fri</b></div><span class="go"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></article>
 </div></section><section class="sec about"><div class="grid">
- <div class="pic"><div class="over"><small>Next week</small><b>3 trial places left</b><div class="row">Tue 1, Wed 2, Fri 4 Dec</div></div></div>
- <div class="copy"><span class="chip leaf">About us</span><h2 class="h-xl">A small daycare, <span class="accent">run properly.</span></h2>
+ <div class="pic" data-rv><div class="over"><small>Coming up</small><b>3 trial places left</b><div class="row" id="trial-days">Tue, Wed and Fri</div></div></div>
+ <div class="copy" data-rv><span class="chip leaf">About us</span><h2 class="h-xl">A small daycare, <span class="accent">run properly.</span></h2>
   <p class="p">We keep groups small and the team the same, so your dog settles quickly and you always know who's looking after them.</p>
-  <div class="ticks"><div><i>&#10003;</i>Vaccinations and flea treatment checked for every dog</div><div><i>&#10003;</i>One carer for every six dogs, all day</div><div><i>&#10003;</i>A photo update at lunchtime, every day</div></div>
-  <div class="actions"><a class="btn primary" href="#day">How a day works<span class="go"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a><div class="ask" data-open-chat role="button" tabindex="0"><span class="go dark"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h12v8.5H9l-4 3.5v-3.5H4z"/></svg></span><div><small>Got a question?</small><b>Ask our assistant</b></div></div></div>
+  <div class="team-lab">Meet the team</div>
+  <div class="team">
+   <div class="mate"><span class="mono" style="background:var(--mist)">E</span><div><b>Emma</b><small>Founder, daycare</small></div></div>
+   <div class="mate"><span class="mono" style="background:var(--peach)">P</span><div><b>Priya</b><small>Head groomer</small></div></div>
+   <div class="mate"><span class="mono" style="background:var(--sky)">T</span><div><b>Tom</b><small>Boarding lead</small></div></div>
+  </div>
+  <div class="actions"><a class="btn primary" href="#day">How a day works<span class="go"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a><div class="ask" data-open-chat role="button" tabindex="0"><span class="go dark"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span><div><small>Got a question?</small><b>Ask our assistant</b></div></div></div>
  </div></div></section>
 <section class="stats"><div><b>12</b><span>dogs at most per group</span></div><div><b>1:6</b><span>carers to dogs, all day</span></div><div><b>2</b><span>group walks every day</span></div><div><b>Free</b><span>half-day trial for new dogs</span></div></section><section class="sec" id="day"><div class="sec-head"><div class="l"><span class="chip leaf">A day at Thistle &amp; Co.</span><h2 class="h-xl">What your dog's day looks like.</h2></div><p class="r p">Every day follows the same calm rhythm, so dogs know what's coming next.</p></div>
 <div class="grid"><div class="day">
@@ -690,36 +892,24 @@ a:focus-visible,[role=button]:focus-visible,button:focus-visible,input:focus-vis
   <ul class="pk-list"><li>Use within three months</li><li>Any weekday, no fixed days</li><li>First pick of school holiday places</li></ul>
   <a class="btn pk-btn" data-book="pack" role="button" tabindex="0">Buy a pack<span class="go dark"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a>
  </div>
-</div></section><section class="sec"><div class="assist"><div class="grid">
- <div class="copy"><span class="chip">Questions at any hour</span><h2 class="h-xl">Ask us anything, <span class="accent">even at 11pm.</span></h2>
-  <p class="p">Our assistant answers from our own price list and policies. If it doesn't know, it passes your question straight to the team, who reply by email.</p>
-  <div class="feat">
-   <div><span class="fi" style="background:#fff"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2.5 4.5 11H10l-1 6.5L15.5 9H10z"/></svg></span><div>Instant answers<small>Prices, times, trial days</small></div></div>
-   <div><span class="fi" style="background:#fff"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3.5h9.5a2 2 0 0 1 2 2V17H6a2 2 0 0 1-2-2z"/><path d="M4 15a2 2 0 0 1 2-2h9.5"/></svg></span><div>Only our own info<small>It never guesses prices</small></div></div>
-   <div><span class="fi" style="background:#fff"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="6.5" r="3"/><path d="M4 17c.8-3.2 3.1-5 6-5s5.2 1.8 6 5"/></svg></span><div>A person when needed<small>The team replies by email</small></div></div>
-   <div><span class="fi" style="background:#fff"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5 16 5v5c0 3.6-2.6 6.4-6 7.5-3.4-1.1-6-3.9-6-7.5V5z"/><path d="m7.5 10 1.8 1.8L13 8"/></svg></span><div>Private by default<small>Chats deleted after 30 days</small></div></div>
-  </div></div>
- <div class="demo"><figure class="phone" aria-label="The assistant on a phone">
-  <div class="phone-screen">
-   <div class="ph-status"><span class="ph-time">9:41</span><span class="ph-island"></span><span class="ph-icons"><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="15" height="11" viewBox="0 0 15 11"><path d="M7.5 2.2c2.1 0 4 .8 5.4 2.1l1.1-1.1A9.2 9.2 0 0 0 7.5.6 9.2 9.2 0 0 0 1 3.2l1.1 1.1a7.7 7.7 0 0 1 5.4-2.1zm0 3.1c1.2 0 2.4.5 3.2 1.3l1.1-1.1a6.1 6.1 0 0 0-8.6 0l1.1 1.1c.8-.8 2-1.3 3.2-1.3zm0 3.1c-.4 0-.8.2-1.1.5L7.5 10l1.1-1.1c-.3-.3-.7-.5-1.1-.5z"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2"/><path d="M23 4v4c.8-.3 1.3-1.1 1.3-2S23.8 4.3 23 4z" opacity=".4"/></svg></span></div>
-   <div class="ph-site"><span class="mark"><svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 30V17"/><path d="M16 25c-3-.4-5.6-2.3-6.6-5.4 3 .1 5.4 1.8 6.6 4.2M16 22.5c2.6-.6 4.9-2.6 5.6-5.4-2.8.3-4.9 2-5.6 4.3"/><path d="M11.6 17h8.8c0-3.4-2-5.6-4.4-5.6s-4.4 2.2-4.4 5.6z"/><path d="M12.2 13.2 10 9.6M14.4 11.8 13.6 7.4M16 11.4V6.6M17.6 11.8l.8-4.4M19.8 13.2 22 9.6"/></svg></span><b>Thistle &amp; Co.</b><span class="ph-burger"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12M4 13h12"/></svg></span></div>
-   <div class="ph-sheet">
-    <div class="ph-grab"></div>
-    <div class="ph-head"><span class="av on"></span><div class="w-id"><b>Thistle &amp; Co.</b><small>Automated assistant</small></div><span class="ph-x"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 10M15 5 5 15"/></svg></span></div>
-    <div class="ph-thread">
-     <span class="ph-when">Today 9:40</span>
-     <div class="me">How much is a full day for a large dog?</div>
-     <div class="bot"><span class="av"></span><div class="bub">£34 for a full day (over 25kg), with two group walks and an afternoon rest.<div class="src"><span>Prices</span></div></div></div>
-     <div class="me">Can a dog with a skin condition come?</div>
-     <div class="bot"><span class="av"></span><div class="bub">I'll pass this to the team so they can answer it properly. Where should they reply?</div></div>
-     <div class="ph-form" data-open-chat role="button" tabindex="0"><span>jo@example.com</span><b>Send</b></div>
-    </div>
-    <div class="ph-input"><span>Ask a question...</span><span class="ph-send"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M5 9l5-5 5 5"/></svg></span></div>
-    <div class="ph-home"></div>
-   </div>
+</div></section><section class="sec" id="ask"><div class="assist show" data-rv>
+ <div class="show-copy">
+  <span class="chip leaf">Our assistant</span>
+  <h2 class="h-xl">Ask us anything, <span class="accent">even at 11pm.</span></h2>
+  <p class="p">It answers from our own price list and policies and never guesses. If it doesn't know, it passes your question to the team, who reply by email.</p>
+  <ul class="show-feat"><li>Answers only from our own information</li><li>A person takes over when needed</li><li>Chats deleted after 30 days</li></ul>
+ </div>
+ <div class="show-chat">
+  <div class="sc-head"><span class="sc-av"></span><div><b>Thistle &amp; Co.</b><small>Automated assistant</small></div><span class="sc-live"><i></i>Live</span></div>
+  <div class="sc-thread" id="sc-thread" aria-live="polite">
+   <div class="me">How much is a full day for a large dog?</div>
+   <div class="bot"><div class="bub">A full day for a large dog is £34. This price includes VAT.<div class="src"><span>Prices</span></div></div></div>
   </div>
- </figure></div>
-</div></div></section><section class="sec" id="find"><div class="sec-head"><div class="l"><span class="chip leaf">Find us</span><h2 class="h-xl">Ten minutes from the Downs.</h2></div><p class="r p">Free parking for drop-off and pickup, right outside the door.</p></div>
+  <div class="sc-chips" id="sc-chips"><button type="button" data-ask="How much is boarding?">How much is boarding?</button><button type="button" data-ask="What time is drop-off?">What time is drop-off?</button><button type="button" data-ask="Do you take puppies?">Do you take puppies?</button></div>
+  <form class="sc-input" id="sc-form"><input id="sc-q" maxlength="500" autocomplete="off" placeholder="Ask your own question..." aria-label="Ask a question"><button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
+ </div>
+ <div class="marquee" aria-label="Questions people ask"><div class="mq-track"><button type="button" data-ask="Do you take puppies?">Do you take puppies?</button><button type="button" data-ask="How long can my dog stay?">How long can my dog stay?</button><button type="button" data-ask="Is there parking?">Is there parking?</button><button type="button" data-ask="Are dogs split by size?">Are dogs split by size?</button><button type="button" data-ask="Can I book a trial day?">Can I book a trial day?</button><button type="button" data-ask="Do you need vaccination records?">Do you need vaccination records?</button><button type="button" data-ask="What does a groom include?">What does a groom include?</button><button type="button" data-ask="Do you do late pickups?">Do you do late pickups?</button><button type="button" data-ask="Do you take puppies?" aria-hidden="true" tabindex="-1">Do you take puppies?</button><button type="button" data-ask="How long can my dog stay?" aria-hidden="true" tabindex="-1">How long can my dog stay?</button><button type="button" data-ask="Is there parking?" aria-hidden="true" tabindex="-1">Is there parking?</button><button type="button" data-ask="Are dogs split by size?" aria-hidden="true" tabindex="-1">Are dogs split by size?</button><button type="button" data-ask="Can I book a trial day?" aria-hidden="true" tabindex="-1">Can I book a trial day?</button><button type="button" data-ask="Do you need vaccination records?" aria-hidden="true" tabindex="-1">Do you need vaccination records?</button><button type="button" data-ask="What does a groom include?" aria-hidden="true" tabindex="-1">What does a groom include?</button><button type="button" data-ask="Do you do late pickups?" aria-hidden="true" tabindex="-1">Do you do late pickups?</button></div></div>
+</div></section><section class="sec" id="find"><div class="sec-head"><div class="l"><span class="chip leaf">Find us</span><h2 class="h-xl">Ten minutes from the Downs.</h2></div><p class="r p">Free parking for drop-off and pickup, right outside the door.</p></div>
 <div class="grid find"><div class="map"><svg viewBox="0 0 700 380" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="700" height="380" fill="#E4EADF"/><path d="M0 250 C 180 220 260 300 420 260 S 640 200 700 220 L700 380 L0 380Z" fill="#D3E2C8"/><g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"><path d="M-10 120 L 720 170"/><path d="M220 -10 L 300 400"/><path d="M480 -10 L 430 400"/></g><g stroke="#fff" stroke-width="6" fill="none"><path d="M-10 60 L 720 90"/><path d="M100 -10 L 160 400"/><path d="M600 -10 L 590 400"/><path d="M0 330 L 700 300"/></g><text x="40" y="300" font-family="Plus Jakarta Sans" font-size="15" fill="#5E7A55" font-weight="600">Durdham Downs</text><circle cx="372" cy="150" r="34" fill="#2F4A35" opacity=".12"/><path d="M372 160s16-14 16-27a16 16 0 0 0-32 0c0 13 16 27 16 27z" fill="#2F4A35"/><circle cx="372" cy="133" r="6" fill="#B7E07A"/></svg></div><div class="info"><span class="chip leaf">Opening hours</span><h3 class="h-l">Cotham, Bristol</h3><div class="hours"><div><span>Monday to Friday</span><b>7.30am to 6.30pm</b></div><div><span>Saturday</span><b>Grooming only, 9am to 3pm</b></div><div><span>Sunday</span><b>Closed</b></div></div><a class="btn primary" style="margin-top:24px" href="https://www.google.com/maps/search/Cotham,+Bristol" target="_blank" rel="noopener">Get directions<span class="go"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a></div></div></section>
 <footer class="wrap foot" style="padding-left:0;padding-right:0"><div class="fl"><a class="logo" href="#top" aria-label="Thistle & Co., back to the top"><span class="mark"><svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 30V17"/><path d="M16 25c-3-.4-5.6-2.3-6.6-5.4 3 .1 5.4 1.8 6.6 4.2M16 22.5c2.6-.6 4.9-2.6 5.6-5.4-2.8.3-4.9 2-5.6 4.3"/><path d="M11.6 17h8.8c0-3.4-2-5.6-4.4-5.6s-4.4 2.2-4.4 5.6z"/><path d="M12.2 13.2 10 9.6M14.4 11.8 13.6 7.4M16 11.4V6.6M17.6 11.8l.8-4.4M19.8 13.2 22 9.6"/></svg></span>Thistle &amp; Co.</a><p>Dog daycare, boarding and grooming in Cotham, Bristol.</p></div>
 <div class="fc"><b>Services</b><a href="#services">Daycare</a><a href="#services">Grooming</a><a href="#services">Boarding</a><a href="#services">Trial day</a></div><div class="fc"><b>Visit</b><a href="#prices">Prices</a><a href="#day">A day here</a><a href="#find">Find us</a></div><div class="fc"><b>Help</b><a data-open-chat role="button" tabindex="0">Ask our assistant</a><a data-info="policies" role="button" tabindex="0">Policies</a><a href="/privacy">Privacy</a></div><div class="fc"><b>Hours</b><span>Mon to Fri, 7.30 to 6.30</span><span>Sat, grooming only</span></div></footer></div><nav class="dock"><a class="on" href="#top"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9 10 3.5 16.5 9v7.5h-4.5v-5H8v5H3.5z"/></svg>Home</a><a href="#prices"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.8V3h6.8l7.2 7.2-6.8 6.8z"/><circle cx="6.6" cy="6.6" r="1.2"/></svg>Prices</a><span class="fab" role="button" tabindex="0" aria-label="Ask us"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h12v8.5H9l-4 3.5v-3.5H4z"/></svg></span><a data-book="trial" role="button" tabindex="0"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="13" rx="2.5"/><path d="M3 8.5h14M7 2.5v3M13 2.5v3"/></svg>Book</a><a href="#find"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17.5s5.5-5 5.5-9.5a5.5 5.5 0 0 0-11 0c0 4.5 5.5 9.5 5.5 9.5z"/><circle cx="10" cy="8" r="2"/></svg>Find us</a></nav><script src="/site.js" defer></script><script src="/widget.js" data-business="thistle" data-launcher="desktop" defer></script>

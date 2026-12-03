@@ -32,8 +32,8 @@
   function abs(u) { try { return new URL(u, BASE).href; } catch (e) { return ''; } }
 
   var CSS = [
-    ':host{all:initial;--a:#2F4A35;--a-text:#fff;--bg:#fff;--soft:#F3F5F1;--line:#E4E9E1;--ink:#17211A;--muted:#5E6A60;--err:#B4472E;--shadow:0 24px 60px -24px rgba(23,33,26,.35),0 0 0 1px rgba(23,33,26,.08);font-family:inherit;color:var(--ink);font-size:14.5px;line-height:1.5}',
-    '@media (prefers-color-scheme:dark){:host{--bg:#1B211D;--soft:#262E28;--line:#344037;--ink:#ECF0EA;--muted:#A9B4AA;--err:#F08F72;--shadow:0 24px 60px -24px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}}',
+    ':host{all:initial;--a:#2F4A35;--a-text:#fff;--bg:#fff;--soft:#F3F5F1;--line:#E4E9E1;--ink:#17211A;--muted:#5E6A60;--err:#B4472E;--bub:color-mix(in srgb,var(--a) 8%,#fff);--shadow:0 24px 60px -24px rgba(23,33,26,.35),0 0 0 1px rgba(23,33,26,.08);font-family:inherit;color:var(--ink);font-size:14.5px;line-height:1.5}',
+    '@media (prefers-color-scheme:dark){:host{--bg:#1B211D;--soft:#262E28;--bub:#262E28;--line:#344037;--ink:#ECF0EA;--muted:#A9B4AA;--err:#F08F72;--shadow:0 24px 60px -24px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}}',
     '*{box-sizing:border-box;margin:0;padding:0;font:inherit;color:inherit}',
     'button{cursor:pointer;background:none;border:0}',
     ':focus-visible{outline:2px solid var(--a);outline-offset:2px}',
@@ -42,9 +42,9 @@
     '.av{width:40px;height:40px;border-radius:50%;background:var(--soft) center/cover no-repeat;flex:none;position:relative;border:2px solid var(--a-text)}',
     '.av.dot::after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#7CC452;border:2px solid var(--bg)}',
     '.panel{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:2147483001;width:380px;max-height:min(640px,calc(100vh - 48px));display:none;flex-direction:column;background:var(--bg);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}',
-    '.panel.open{display:flex;animation:in .18s ease-out}',
+    '.panel.open{display:flex;animation:in .32s cubic-bezier(.2,.9,.3,1.15);transform-origin:bottom right}',
     '.panel.tall{height:min(600px,calc(100vh - 48px))}',
-    '@keyframes in{from{opacity:0;transform:translateY(8px)}}',
+    '@keyframes in{from{opacity:0;transform:translateY(14px) scale(.97)}}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--a);font:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:background .2s,border-color .2s}.chip:hover{background:var(--soft);border-color:var(--soft)}.trained{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:var(--muted)}.trained i{width:6px;height:6px;border-radius:50%;background:#5FA845}',
     '.head{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;border-bottom:1px solid var(--line)}',
     '.head .av{width:32px;height:32px;border:0}',
     '.id{display:flex;flex-direction:column;line-height:1.25;min-width:0}.id b{font-weight:500}.id small{font-size:12px;color:var(--muted)}',
@@ -63,7 +63,7 @@
     '.when{align-self:center;font-size:11.5px;color:var(--muted)}',
     '.me{align-self:flex-end;max-width:82%;background:var(--a);color:var(--a-text);padding:9px 13px;border-radius:16px 16px 4px 16px;white-space:pre-wrap;word-wrap:break-word}',
     '.bot{display:flex;gap:8px;align-items:flex-end}.bot .av{width:24px;height:24px;border:0}',
-    '.bub{max-width:86%;background:var(--soft);padding:10px 13px;border-radius:16px 16px 16px 4px;white-space:pre-wrap;word-wrap:break-word}',
+    '.bub{max-width:86%;background:var(--bub,var(--soft));padding:10px 13px;border-radius:16px 16px 16px 4px;white-space:pre-wrap;word-wrap:break-word}',
     '.src{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.src span{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--muted)}',
     '.typing{display:inline-flex;gap:4px;padding:13px 15px}.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.4;animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}',
     '@keyframes b{50%{opacity:1;transform:translateY(-2px)}}',
@@ -128,8 +128,8 @@
     var h = '';
     if (S.view === 'home') {
       var sug = cfg('suggestions', []);
-      h = head(false) + '<div class="body"><div class="hello"><h2>' + esc(cfg('greeting', 'Hi, how can we help?')) + '</h2><p>' + esc(cfg('intro', '')) + '</p></div>' +
-        (sug.length ? '<div class="list">' + sug.map(function (q) { return '<button class="row" type="button" data-q="' + esc(q) + '"><span class="ri">' + IC.q + '</span><span class="t">' + esc(q) + '</span><span class="chev">&rsaquo;</span></button>'; }).join('') + '</div>' : '') +
+      h = head(false) + '<div class="body"><div class="hello"><h2>' + esc(cfg('greeting', 'Hi, how can we help?')) + '</h2><p>' + esc(cfg('intro', '')) + '</p><span class="trained"><i></i>Instant answers, or a person by email</span></div>' +
+        (sug.length ? '<div class="chips">' + sug.map(function (q) { return '<button class="chip" type="button" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join('') + '</div>' : '') +
         '<button class="row person" type="button" data-a="person"><span class="ri">' + IC.person + '</span><span class="t">Talk to a person<small>By email, usually the same day</small></span><span class="chev">&rsaquo;</span></button>' +
         (S.thread.length ? '<button class="row person" type="button" data-a="chat"><span class="ri">' + IC.chat + '</span><span class="t">Back to your conversation</span><span class="chev">&rsaquo;</span></button>' : '') +
         '</div>' + inputBar();
