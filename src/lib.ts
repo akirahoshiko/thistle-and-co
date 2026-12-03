@@ -23,6 +23,7 @@ export const LIMITS = {
   maxMessageChars: 500,
   perVisitorPer10Min: 20,
   perBusinessPerDay: 400, // keeps us inside the Workers AI free allocation
+  leadsPerBusinessPerDay: 40, // booking requests + hand-offs; stops anyone flooding the owner's inbox
   minMatchScore: 0.62,    // below this, no FAQ entry is close enough: forward to the team
   topK: 4,
 };
@@ -35,9 +36,37 @@ export async function sha256(text: string): Promise<string> {
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+// Compares secrets in constant time, so response timing gives nothing away.
+export function sameSecret(given: string | null, secret: string | undefined): boolean {
+  if (!given || !secret) return false;
+  const a = new TextEncoder().encode(given), b = new TextEncoder().encode(secret);
+  if (a.byteLength !== b.byteLength) return false;
+  return (crypto.subtle as unknown as { timingSafeEqual(a: ArrayBufferView, b: ArrayBufferView): boolean }).timingSafeEqual(a, b);
+}
+
 export function isAdmin(req: Request, env: Env): boolean {
-  const t = req.headers.get('x-admin-token');
-  return !!env.ADMIN_TOKEN && !!t && t === env.ADMIN_TOKEN;
+  return sameSecret(req.headers.get('x-admin-token'), env.ADMIN_TOKEN);
+}
+
+// Reads a JSON body of at most `max` bytes. Returns null for anything else (too big, not JSON, not an object).
+export async function readJson(req: Request, max = 8192): Promise<Record<string, unknown> | null> {
+  const len = Number(req.headers.get('content-length') || 0);
+  if (len > max) return null;
+  let text: string;
+  try { text = await req.text(); } catch { return null; }
+  if (text.length > max) return null;
+  try { const v = JSON.parse(text); return v && typeof v === 'object' && !Array.isArray(v) ? v : null; } catch { return null; }
+}
+
+// Plain addresses only: letters, digits and . _ % + - before the @, a normal domain after it.
+export const EMAIL = /^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+
+// Browsers say where a request came from. Requests from other websites are refused.
+export function originAllowed(req: Request, allowedJson: string): boolean {
+  const origin = req.headers.get('origin');
+  if (!origin) return true; // scripts and server-to-server calls send no Origin; they still face every other limit
+  if (origin === new URL(req.url).origin) return true;
+  try { return (JSON.parse(allowedJson || '[]') as string[]).includes(origin); } catch { return false; }
 }
 
 export async function embed(env: Env, texts: string[]): Promise<number[][]> {

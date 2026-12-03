@@ -2,7 +2,7 @@
 // Static files in /public (the site and widget.js) are served by Cloudflare; this code handles /api/*.
 import { Env, json } from './lib';
 import { handleChat } from './chat';
-import { reindex, unanswered } from './admin';
+import { reindex } from './admin';
 import { widgetConfig, handoff, booking } from './leads';
 import { events, ack, summary } from './automation';
 import { retention } from './retention';
@@ -55,7 +55,6 @@ export default {
       else if (p === '/api/automation/events/ack' && req.method === 'POST') res = await ack(req, env);
       else if (p === '/api/automation/summary' && req.method === 'GET') res = await summary(req, env);
       else if (p === '/api/admin/reindex' && req.method === 'POST') res = await reindex(req, env);
-      else if (p === '/api/admin/unanswered' && req.method === 'GET') res = await unanswered(req, env);
       else res = json({ error: 'Not found' }, 404);
       return withCors(res, cors);
     } catch (err) {

@@ -1,4 +1,4 @@
-// Admin-only API (token for now; Cloudflare Access will sit in front of /admin later).
+// Script-only API on the public Worker (admin key required). The owner's admin is the separate admin Worker.
 import { Env, FaqEntry, embed, json, isAdmin } from './lib';
 
 // POST /api/admin/reindex?business=thistle : embed every active FAQ entry and store it in the search index.
@@ -22,10 +22,3 @@ export async function reindex(req: Request, env: Env): Promise<Response> {
   return json({ ok: true, business, stored });
 }
 
-// GET /api/admin/unanswered?business=thistle : questions the assistant passed to the team.
-export async function unanswered(req: Request, env: Env): Promise<Response> {
-  if (!isAdmin(req, env)) return json({ error: 'Not allowed.' }, 401);
-  const business = new URL(req.url).searchParams.get('business') || '';
-  const { results } = await env.DB.prepare('SELECT question, times_asked, last_asked FROM unanswered WHERE business_id = ? AND resolved = 0 ORDER BY last_asked DESC LIMIT 100').bind(business).all();
-  return json({ business, unanswered: results });
-}

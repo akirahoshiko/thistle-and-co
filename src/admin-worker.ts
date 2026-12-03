@@ -1,6 +1,6 @@
 // Admin Worker: the owner's dashboard and its API, on its own address so Cloudflare Access can protect all of it.
 // Sign-in: a Cloudflare Access token (Cf-Access-Jwt-Assertion), checked here too; or the private admin key for scripts.
-import { Env, FaqEntry, json, embed, isAdmin } from './lib';
+import { Env, FaqEntry, json, embed, isAdmin, readJson } from './lib';
 import { handleChat } from './chat';
 
 interface AdminEnv extends Env { BUSINESS: string; ACCESS_TEAM_DOMAIN?: string; ACCESS_AUD?: string }
@@ -26,7 +26,7 @@ async function accessUser(req: Request, env: AdminEnv): Promise<string | null> {
 }
 
 /* ---------- helpers ---------- */
-const BODY = async (req: Request) => { try { return await req.json() as Record<string, unknown>; } catch { return {}; } };
+const BODY = async (req: Request) => (await readJson(req, 16384)) || {};
 const txt = (v: unknown, max: number) => String(v ?? '').trim().slice(0, max);
 async function indexEntry(env: AdminEnv, f: FaqEntry) {
   const [v] = await embed(env, [`${f.question}\n${f.answer}`]);
@@ -168,6 +168,12 @@ export default {
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req); // the page itself holds no data
     const who = (await accessUser(req, env)) || (isAdmin(req, env) ? 'admin key' : null);
     if (!who) return json({ error: 'Sign in to see this.', signIn: true }, 401);
+    // Changes must come from this admin page as JSON. A sign-in cookie riding along on a request from another site is refused.
+    if (req.method !== 'GET') {
+      const origin = req.headers.get('origin'), site = req.headers.get('sec-fetch-site');
+      const fromHere = origin ? origin === url.origin : (!site || site === 'same-origin' || site === 'none');
+      if (!fromHere || !(req.headers.get('content-type') || '').includes('application/json')) return json({ error: 'Not allowed.' }, 403);
+    }
     try { return await api(req, env, url.pathname, who); }
     catch (err) { console.error('admin api', url.pathname, err); return json({ error: 'Something went wrong. Please try again.' }, 500); }
   },

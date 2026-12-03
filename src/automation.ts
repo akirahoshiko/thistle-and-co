@@ -1,14 +1,14 @@
 // n8n endpoints (called with "Authorization: Bearer <AUTOMATION_API_KEY>"), same pattern as Linden Studio.
 // The website writes each email; n8n only fetches, sends with Gmail and confirms.
-import { Env, Business, json } from './lib';
+import { Env, Business, json, sameSecret } from './lib';
 
 export function automationOk(req: Request, env: Env): boolean {
   const h = req.headers.get('authorization') || '';
-  return !!env.AUTOMATION_API_KEY && h === `Bearer ${env.AUTOMATION_API_KEY}`;
+  return h.startsWith('Bearer ') && sameSecret(h.slice(7), env.AUTOMATION_API_KEY);
 }
 
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string));
-const SITE = 'https://thistle-and-co.peaceomachunyiejiga.workers.dev';
+const ADMIN = 'https://thistle-and-co-admin.peaceomachunyiejiga.workers.dev';
 
 // Email-safe layout: one centred card, inline styles, a table for rows.
 function shell(business: string, title: string, inner: string, foot: string): string {
@@ -63,6 +63,7 @@ export async function ack(req: Request, env: Env): Promise<Response> {
   if (!automationOk(req, env)) return json({ error: 'Not allowed.' }, 401);
   let b: { ids?: unknown };
   try { b = await req.json(); } catch { return json({ error: 'Send JSON.' }, 400); }
+  if (!b || typeof b !== 'object') return json({ error: 'Send JSON.' }, 400);
   const ids = (Array.isArray(b.ids) ? b.ids : [b.ids]).map(Number).filter(n => Number.isInteger(n) && n > 0).slice(0, 100);
   if (!ids.length) return json({ error: 'No ids.' }, 400);
   await env.DB.prepare(`UPDATE outbox SET sent_at = datetime('now') WHERE id IN (${ids.map(() => '?').join(',')})`).bind(...ids).run();
@@ -95,7 +96,7 @@ export async function summary(req: Request, env: Env): Promise<Response> {
 ${row('Most asked', topRows.length ? topRows.map(t => `${esc(t.topic)} (${t.n})`).join(', ') : 'No questions yet')}
 ${row('Needs an answer', unRows.length ? unRows.map(u => `&ldquo;${esc(u.question)}&rdquo;${u.times_asked > 1 ? ` (asked ${u.times_asked} times)` : ''}`).join('<br>') : 'Nothing waiting. The assistant answered everything it was asked.')}
 ${row('Leads', leadRows.length ? leadRows.map(l => `${l.kind === 'booking' ? 'Booking' : 'Question'}: ${esc(l.name)}, ${esc(l.summary)}`).join('<br>') : 'No new leads this week.')}
-</table>${button(`${SITE}/admin`, 'Open the admin')}`;
+</table>${button(ADMIN, 'Open the admin')}`;
   const subject = `${biz.name}: your week with the assistant`;
   return json({ to: biz.lead_email, email: { subject, html: shell(biz.name, 'Here is how the assistant did over the last 7 days.', inner, 'Sent every Monday morning by your n8n automation.') } });
 }

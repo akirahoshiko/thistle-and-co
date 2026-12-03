@@ -1,5 +1,5 @@
 // POST /api/chat: answer a visitor from the business's own FAQ, or forward the question to the team.
-import { Env, Business, FaqEntry, LIMITS, MODELS, QUERY_PREFIX, embed, generate, json, numbersCheck, sha256, tidy, isAdmin } from './lib';
+import { Env, Business, FaqEntry, LIMITS, MODELS, QUERY_PREFIX, embed, generate, json, numbersCheck, sha256, tidy, isAdmin, readJson, originAllowed } from './lib';
 
 const HANDOFF_TEXT = "I'll pass this to the team so they can answer it properly. Where should they reply?";
 const BUSY_TEXT = "I've answered a lot of questions today, so I'll pass this one to the team instead. Where should they reply?";
@@ -25,7 +25,9 @@ function systemPrompt(b: Business, facts: FaqEntry[]): string {
 
 export async function handleChat(req: Request, env: Env): Promise<Response> {
   let body: { business?: string; conversationId?: string; message?: string; page?: string; debug?: boolean; model?: string };
-  try { body = await req.json(); } catch { return json({ error: 'Send JSON.' }, 400); }
+  const parsed = await readJson(req);
+  if (!parsed) return json({ error: 'Send a short JSON request.' }, 400);
+  body = parsed;
 
   const message = String(body.message || '').trim();
   if (!message) return json({ error: 'Type a question first.' }, 400);
@@ -35,10 +37,7 @@ export async function handleChat(req: Request, env: Env): Promise<Response> {
   if (!biz) return json({ error: 'Unknown business.' }, 404);
 
   // Only sites the business has allowed may use its assistant.
-  const origin = req.headers.get('origin');
-  const self = new URL(req.url).origin;
-  const allowed: string[] = JSON.parse(biz.allowed_origins || '[]');
-  if (origin && origin !== self && !allowed.includes(origin)) return json({ error: 'This site is not allowed to use this assistant.' }, 403);
+  if (!originAllowed(req, biz.allowed_origins)) return json({ error: 'This site is not allowed to use this assistant.' }, 403);
 
   const admin = isAdmin(req, env);
   const debug = admin && body.debug ? ({} as Record<string, unknown>) : null;
@@ -101,7 +100,7 @@ export async function handleChat(req: Request, env: Env): Promise<Response> {
 
   // 2. Write the answer from those entries only (backup model if the main one fails).
   const messages = [{ role: 'system' as const, content: systemPrompt(biz, facts) }, { role: 'user' as const, content: message }];
-  const chosen = admin && body.model ? body.model : MODELS.main;
+  const chosen = admin && body.model && (Object.values(MODELS) as string[]).includes(String(body.model)) ? String(body.model) : MODELS.main;
   let model = chosen, raw = '';
   try { raw = await generate(env, chosen, messages); } catch (e) {
     if (debug) debug.mainError = String(e);
