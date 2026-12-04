@@ -8,7 +8,7 @@ document.documentElement.classList.add('js');
     if (t.matches('[data-open-chat],.dock .fab')) { e.preventDefault(); openAssistant(); return; }
     if (t.id === 'burger') {
       var m = document.querySelector('.mobmenu');
-      if (m) m.remove(); else { m = document.createElement('nav'); m.className = 'mobmenu'; m.innerHTML = '<a href="#top">Home</a><a href="#services">Services</a><a href="#prices">Prices</a><a href="#day">A day here</a><a href="#find">Find us</a>'; m.onclick = function () { m.remove(); }; document.body.appendChild(m); }
+      if (m) m.remove(); else { m = document.createElement('nav'); m.className = 'mobmenu'; m.innerHTML = [['/', 'Home'], ['/services', 'Services'], ['/prices', 'Prices'], ['/about', 'About'], ['/reviews', 'Reviews'], ['/contact', 'Contact']].map(function (p) { return '<a href="' + p[0] + '"' + (location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') === p[0] ? ' aria-current="page"' : '') + '>' + p[1] + '</a>'; }).join(''); m.onclick = function () { m.remove(); }; document.body.appendChild(m); }
       return;
     }
     if (t.matches('.seg span') && t.closest('.ptop')) {
@@ -176,14 +176,14 @@ document.documentElement.classList.add('js');
   }
   var stats = document.querySelector('.stats');
   if (stats && 'IntersectionObserver' in window && !reduce) {
-    var nums = [].slice.call(stats.querySelectorAll('b')).filter(function (b) { return /^d+(:d+)?$/.test(b.textContent.trim()); });
+    var nums = [].slice.call(stats.querySelectorAll('b')).filter(function (b) { return /^\d+(:\d+)?$/.test(b.textContent.trim()); });
     var finals = nums.map(function (b) { return b.textContent.trim(); });
     var so = new IntersectionObserver(function (en) {
       if (!en[0].isIntersecting) return; so.disconnect();
       var t0 = performance.now();
       (function tick(t) {
         var k = Math.min(1, (t - t0) / 1100), ease = 1 - Math.pow(1 - k, 3);
-        nums.forEach(function (b, i) { b.textContent = finals[i].replace(/d+$/, function (n) { return String(Math.round(+n * ease)); }); });
+        nums.forEach(function (b, i) { b.textContent = finals[i].replace(/\d+$/, function (n) { return String(Math.round(+n * ease)); }); });
         if (k < 1) requestAnimationFrame(tick);
       })(t0);
     }, { threshold: .5 });
@@ -202,7 +202,7 @@ document.documentElement.classList.add('js');
 (function () {
   // The assistant showcase: real answers from the same assistant as the chat button.
   var thread = document.getElementById('sc-thread'), form = document.getElementById('sc-form'), input = document.getElementById('sc-q');
-  if (!thread || !form) return;
+  if (!thread || !form) { document.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('[data-ask]'); if (c && window.SiteAssistant) window.SiteAssistant.ask(c.getAttribute('data-ask')); }); return; }
   var conv = null, busy = false;
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function add(cls, html) { var d = document.createElement('div'); d.className = cls; d.innerHTML = html; thread.appendChild(d); thread.scrollTop = thread.scrollHeight; return d; }
@@ -211,7 +211,7 @@ document.documentElement.classList.add('js');
     if (!text || busy) return; busy = true;
     add('me', esc(text));
     var row = add('bot', '<div class="bub typing" aria-label="Typing"><i></i><i></i><i></i></div>');
-    fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ business: 'thistle', message: text, conversationId: conv, page: '/#ask' }) })
+    fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ business: 'thistle', message: text, conversationId: conv, page: location.pathname }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         conv = j.conversationId || conv;
@@ -229,6 +229,32 @@ document.documentElement.classList.add('js');
   document.addEventListener('click', function (e) {
     var c = e.target.closest && e.target.closest('[data-ask]'); if (!c) return;
     ask(c.getAttribute('data-ask'));
-    if (c.closest('.marquee')) document.querySelector('.show-chat').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    
+  });
+})();
+
+/* Header: "open now" line from London time, and a slimmer header once you scroll. */
+(function () {
+  var el = document.getElementById('open-now');
+  if (el) {
+    var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    var m = (+p.hour) * 60 + (+p.minute), wk = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].indexOf(p.weekday) >= 0;
+    if (wk && m >= 450 && m < 1110) el.textContent = 'Open now, until 6.30pm';
+    else if (p.weekday === 'Sat' && m >= 540 && m < 900) el.textContent = 'Grooming open now, until 3pm';
+    else { el.textContent = 'Closed now, opens ' + (wk && m < 450 ? 'today' : p.weekday === 'Fri' || p.weekday === 'Sat' || p.weekday === 'Sun' ? 'Monday' : 'tomorrow') + ' at 7.30am'; el.parentNode.classList.add('shut'); }
+  }
+  function onScroll() { document.body.classList.toggle('scrolled', scrollY > 40); }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+
+/* Reviews page: filter by service. */
+(function () {
+  var f = document.querySelector('.filters'); if (!f) return;
+  f.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-filter]'); if (!b) return;
+    var k = b.getAttribute('data-filter');
+    f.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    document.querySelectorAll('.rv[data-kind]').forEach(function (r) { r.hidden = k !== 'all' && r.getAttribute('data-kind') !== k; r.classList.add('in'); });
   });
 })();
