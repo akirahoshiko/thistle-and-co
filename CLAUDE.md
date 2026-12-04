@@ -66,6 +66,10 @@ grooming business in Cotham, Bristol. The assistant is the product; the site is 
   Same preview URL (v8 alias). Waiting for "go live".
   Same day: owner questioned the "How much is a full day?" bubble and the Emma/Priya cursors; REMOVED both
   (confusing to dog owners, price repeated the phone chat). Keep hero to headline, one button, the dog.
+- 2026-12-04 LIVE: owner said "go live". Both Workers deployed; widget avatar in D1 settings set to /favicon.svg
+  (logo). Live site checked at 1440/1024/768/390/360, all 6 pages, no overflow or errors. Committed b56bff5
+  (owner to push). Post screenshots (2x) in ../thistle-and-co-design/screenshots-2026-12-04. Portfolio
+  thistle.jpg + thistle-handoff.jpg replaced in porfolio/public/work (not yet committed/pushed, waiting for owner).
 - Decisions on extras: NO dog products shop (not needed). Client accounts (sign up, log in, my dogs, my bookings)
   with Supabase free plan is the next feature, after the design is approved; owner must create the Supabase
   project. Shopify skipped for now (could add pack/voucher checkout later). Keep Cloudflare as the main platform.
